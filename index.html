@@ -165,6 +165,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .pop .hue{position:relative;height:16px;margin:12px 0;border-radius:8px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);cursor:pointer;touch-action:none;direction:ltr}.pop .hue i{position:absolute;top:-3px;width:10px;height:22px;margin-left:-5px;border:2.5px solid #fff;border-radius:5px;box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}
 .pop .hx{display:flex;gap:8px;align-items:center}.pop .hx input{flex:1;min-width:0;border:0;border-bottom:2px solid var(--line);background:none;padding:5px 0;outline:0;font-size:15px;direction:ltr;text-align:left}.pop .hx input:focus{border-bottom-color:var(--sel)}.pop .hx i{width:30px;height:30px;border-radius:9px 9px 9px 3px;border:1.5px solid var(--line)}
 .pop .pr{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pop .pr button{width:26px;height:26px;border:1.5px solid var(--line);border-radius:8px 8px 8px 2px;cursor:pointer;padding:0}
+.pop.cpw{width:min(360px,calc(100vw - 24px))}.pop.cpw canvas{height:230px}.pop .shd{display:flex;gap:4px;margin-top:6px;direction:ltr}.pop .shd button{flex:1;height:22px;border:1.5px solid var(--line);border-radius:6px;padding:0;cursor:pointer}.pop .cmp{display:flex;gap:10px;margin:12px 0 8px}.pop .cmp span{flex:1;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute);font-weight:700}.pop .cmp i{flex:1;height:26px;border-radius:8px 8px 8px 3px;border:1.5px solid var(--line)}.pop .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;margin-bottom:12px}.pop .nums label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mute);font-weight:700}.pop .nums input{width:100%;min-width:0;border:0;border-bottom:2px solid var(--line);background:none;padding:4px 0;outline:0;font-size:15px;color:var(--ink);direction:ltr;text-align:left}.pop .nums input:focus{border-bottom-color:var(--sel)}
 /* حوار وتنبيه */
 dialog{border:0;border-radius:26px 26px 26px 6px;background:var(--panel);color:var(--ink);padding:26px 28px 22px;max-width:470px;width:calc(100% - 32px);box-shadow:8px 8px 0 var(--sel)}dialog::backdrop{background:rgba(26,13,23,.62)}
 dialog h3{margin:0 0 10px;font-size:30px;line-height:1.15;font-family:"Lalezar","Cairo",sans-serif;font-weight:400}
@@ -326,12 +327,20 @@ function redrawGrid() { if (V === 'plans') return drawPlans(); if (V === 'help')
 const mk = (attr, txt, on) => `<label class="mk"><input type="checkbox" ${attr}${on ? ' checked' : ''}><i></i><span>${txt}</span></label>`;
 const seg = cur => `<div class="sg"><div class="pill"></div>${Object.entries(PLANS).map(([k, p]) => `<label><input type="radio" name="sg" value="${k}" hidden${cur === k ? ' checked' : ''}>${p.n}</label>`).join('')}</div>`;
 const planTxt = k => { const p = PLANS[k]; if (!p) return 'باقة قديمة: لا حدّ للموظفين ولا للماركات.'; return 'الموظفون: ' + (p.staff ? N(p.staff) : 'غير محدود') + ' · الماركات: حتى ' + N(p.brands) + ' · ' + FEATS.filter(([x]) => p.f[x]).map(x => x[1]).join('، '); };
+/* حفظ ما كُتب في نموذج «شركة جديدة» عند فتح الهوية ثم استرجاعه */
+let NEWF = null;
+function newSnap() { if (!$('#e-name')) return; const v = id => (($(id) || {}).value || ''), r = n => { const e = document.querySelector('input[name=' + n + ']:checked'); return e ? e.value : null; }; NEWF = { name: v('#e-name'), email: v('#e-email'), pw: v('#e-pw'), slug: v('#e-slug'), plan: r('sg'), dur: r('dur'), brands: BRANDS.filter(([k]) => ($(`[data-b="${k}"]`) || {}).checked).map(x => x[0]) }; }
+function newRestore() { if (!NEWF) return; const set = (id, val) => { const e = $(id); if (e && val !== undefined) e.value = val; }; set('#e-name', NEWF.name); set('#e-email', NEWF.email); set('#e-pw', NEWF.pw); set('#e-slug', NEWF.slug);
+  const sl = $('#e-slug'); if (sl) sl.dispatchEvent(new Event('input', { bubbles: true }));
+  ['sg', 'dur'].forEach(n => { const val = NEWF[n === 'sg' ? 'plan' : 'dur']; const e = val && document.querySelector('input[name=' + n + '][value="' + val + '"]'); if (e) { e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); } });
+  BRANDS.forEach(([k]) => { const cb = $(`[data-b="${k}"]`); if (cb) cb.checked = NEWF.brands.includes(k); });
+  planApply(NEWF.plan || 'basic', false); }
 function drawer() {
   if (V === 'log') { dr.hidden = true; dr.classList.remove('on'); return; }
   dr.classList.toggle('on', !!SEL); dr.hidden = false;
   if (V === 'help') { dr.innerHTML = drHelp(); return; }
   if (V === 'plans') { dr.innerHTML = SEL && PLANS[SEL] ? drPlan(SEL) : `<div class="hint"><span class="lz">اختر باقة</span>اضغط على أي باقة لتعدّل اسمها وحدّ الموظفين والماركات وأقسامها.</div>`; return; }
-  if (SEL === 'new') { dr.innerHTML = drNew(); planApply('basic', false); return; }
+  if (SEL === 'new') { dr.innerHTML = drNew(); planApply('basic', false); newRestore(); return; }
   const c = SEL && LIST.find(x => x.owner_id === SEL);
   if (!c) { dr.innerHTML = `<div class="hint"><span class="lz">اختر شركة</span>اضغط على أي بطاقة لتظهر هنا تفاصيلها وأدوات التحكم بها.</div>`; return; }
   dr.innerHTML = c.archived_at ? drArch(c) : drEdit(c); if (!c.archived_at) planApply(PLANS[c.plan] ? c.plan : '', false);
@@ -455,7 +464,7 @@ function idLogoFit(file) {
 }
 const idDefault = () => ({ name: '', logo: '', a: '#E2663F', al: '#C94F2B', af: '#C94F2B', mode: 'manual', pick: null });
 async function idOpen(owner) {
-  const d = $('#idlg');
+  const d = $('#idlg'); if (owner === 'new') newSnap();
   if (owner === 'new') { ID = Object.assign(idDefault(), IDD || {}, { owner: 'new' }); if (!ID.name) ID.name = (($('#e-name') || {}).value || '').trim(); }
   else { try { const r = await rpc('super_company_identity_get', { p_owner: owner }); ID = { owner, name: r.public_name || '', logo: r.logo || '', a: r.accent, al: r.accent_light, af: r.accent_fill, mode: 'manual', pick: null }; } catch (e) { return toast(/404|PGRST/.test(String(e.status || e.message)) ? 'لم يُشغَّل ملف identity.sql بعد.' : errTxt(e)); } }
   idDraw(); if (!d.open) d.showModal();
@@ -534,17 +543,30 @@ const hsv2hex = (h, s, v) => { const f = n => { const k = (n + h * 6) % 6; retur
 function idColor(k, hex) { ID[k] = hex; ID.mode = 'manual'; const r = document.querySelector('#idlg input[name=icm][value=manual]'); if (r) r.checked = true; idRef(); }
 const PRESET = ['#E2663F', '#C94F2B', '#B8472A', '#E0A526', '#3FB27F', '#2FB7B0', '#5B9BFF', '#1478C8', '#8E6BD1', '#C77DBA', '#4A1D3F', '#222222'];
 function cpOpen(anchor) {
-  const k = anchor.dataset.t; let [h, s, v] = rgb2hsv(ID[k] || '#E2663F');
-  popOpen(anchor, `<canvas width="264" height="150"></canvas><div class="hue"><i></i></div><div class="hx"><i></i><input type="text" maxlength="7" aria-label="رمز اللون"></div><div class="pr">${PRESET.map(c => `<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>`, el => {
-    const cv = el.querySelector('canvas'), x = cv.getContext('2d'), hue = el.querySelector('.hue'), th = hue.querySelector('i'), inp = el.querySelector('input'), sw = el.querySelector('.hx i');
-    const paint = () => { x.clearRect(0, 0, 264, 150); x.fillStyle = hsv2hex(h, 1, 1); x.fillRect(0, 0, 264, 150); let g = x.createLinearGradient(0, 0, 264, 0); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 264, 150); g = x.createLinearGradient(0, 0, 0, 150); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 264, 150); x.beginPath(); x.arc(s * 264, (1 - v) * 150, 7, 0, 6.2832); x.lineWidth = 2.5; x.strokeStyle = '#fff'; x.stroke(); x.lineWidth = 1; x.strokeStyle = 'rgba(0,0,0,.5)'; x.beginPath(); x.arc(s * 264, (1 - v) * 150, 8.5, 0, 6.2832); x.stroke(); th.style.left = (h * 100) + '%'; };
-    const apply = (typed) => { const hex = hsv2hex(h, s, v); sw.style.background = hex; if (!typed) inp.value = hex.toUpperCase(); idColor(k, hex); paint(); };
+  const k = anchor.dataset.t, cur0 = ID[k] || '#E2663F', W = 340, H = 230; let [h, s, v] = rgb2hsv(cur0);
+  const num = (n, l) => `<label>${l}<input data-n="${n}" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></label>`;
+  popOpen(anchor, `<canvas width="${W}" height="${H}"></canvas><div class="hue"><i></i></div><div class="shd" data-r="v"></div><div class="shd" data-r="s"></div><div class="cmp"><span><i style="background:${esc(cur0)}"></i>الحالي</span><span><i class="nw"></i>الجديد</span></div><div class="nums">${num('h', 'اللون °')}${num('s', 'التشبع %')}${num('b', 'السطوع %')}${num('r', 'أحمر')}${num('g', 'أخضر')}${num('l', 'أزرق')}</div><div class="hx"><i></i><input type="text" maxlength="7" aria-label="رمز اللون" data-n="x"></div><div class="pr">${PRESET.map(c => `<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>`, el => {
+    el.classList.add('cpw');
+    const cv = el.querySelector('canvas'), x = cv.getContext('2d'), hue = el.querySelector('.hue'), th = hue.querySelector('i'), sw = el.querySelector('.hx i'), nw = el.querySelector('.nw'), hxi = el.querySelector('[data-n=x]'), shV = el.querySelector('[data-r=v]'), shS = el.querySelector('[data-r=s]');
+    const I = n => el.querySelector('[data-n=' + n + ']');
+    const paint = () => { x.clearRect(0, 0, W, H); x.fillStyle = hsv2hex(h, 1, 1); x.fillRect(0, 0, W, H); let g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.beginPath(); x.arc(s * W, (1 - v) * H, 8, 0, 6.2832); x.lineWidth = 3; x.strokeStyle = '#fff'; x.stroke(); x.lineWidth = 1; x.strokeStyle = 'rgba(0,0,0,.55)'; x.beginPath(); x.arc(s * W, (1 - v) * H, 9.8, 0, 6.2832); x.stroke(); th.style.left = (h * 100) + '%'; };
+    const steps = [1, .88, .76, .64, .52, .4, .3, .2], tints = [.1, .2, .3, .4, .5, .6, .7, .85, 1];
+    const shades = () => { shV.innerHTML = steps.map(q => `<button type="button" data-sv="${q}" style="background:${hsv2hex(h, s || .01, q)}" aria-label="درجة"></button>`).join(''); shS.innerHTML = tints.map(q => `<button type="button" data-ss="${q}" style="background:${hsv2hex(h, q, Math.max(v, .35))}" aria-label="تشبع"></button>`).join(''); };
+    const sync = skip => { const hex = hsv2hex(h, s, v), [r, g, b] = fromHex(hex); sw.style.background = nw.style.background = hex;
+      const set = (n, val) => { if (skip !== n) I(n).value = val; }; set('h', Math.round(h * 360)); set('s', Math.round(s * 100)); set('b', Math.round(v * 100)); set('r', r); set('g', g); set('l', b); set('x', hex.toUpperCase()); };
+    const apply = skip => { sync(skip); idColor(k, hsv2hex(h, s, v)); paint(); shades(); };
     const drag = (node, fn) => { node.addEventListener('pointerdown', e => { node.setPointerCapture(e.pointerId); fn(e); const mv = ev => fn(ev), up = () => { node.removeEventListener('pointermove', mv); node.removeEventListener('pointerup', up); }; node.addEventListener('pointermove', mv); node.addEventListener('pointerup', up); }); };
     drag(cv, e => { const r = cv.getBoundingClientRect(); s = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); v = 1 - Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); apply(); });
     drag(hue, e => { const r = hue.getBoundingClientRect(); h = Math.max(0, Math.min(.999, (e.clientX - r.left) / r.width)); apply(); });
-    inp.addEventListener('input', () => { const t = inp.value.trim(); if (/^#[0-9a-fA-F]{6}$/.test(t)) { [h, s, v] = rgb2hsv(t); apply(true); } });
-    el.querySelector('.pr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { [h, s, v] = rgb2hsv(b.dataset.c); apply(); } });
-    inp.value = (ID[k] || '').toUpperCase(); sw.style.background = ID[k]; paint(); });
+    const cl = (t, mx) => Math.max(0, Math.min(mx, parseInt(String(t).replace(/[^0-9]/g, ''), 10) || 0));
+    el.querySelectorAll('.nums input').forEach(i => i.addEventListener('input', () => { const n = i.dataset.n;
+      if (n === 'h') h = Math.min(.999, cl(i.value, 360) / 360); else if (n === 's') s = cl(i.value, 100) / 100; else if (n === 'b') v = cl(i.value, 100) / 100;
+      else { const rgb = [I('r').value, I('g').value, I('l').value].map(t => cl(t, 255)); [h, s, v] = rgb2hsv(toHex(rgb[0], rgb[1], rgb[2])); }
+      apply(n); }));
+    hxi.addEventListener('input', () => { const t = hxi.value.trim(); if (/^#[0-9a-fA-F]{6}$/.test(t)) { [h, s, v] = rgb2hsv(t); apply('x'); } });
+    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { [h, s, v] = rgb2hsv(b.dataset.c); apply(); } else if (b.dataset.sv) { v = +b.dataset.sv; apply(); } else if (b.dataset.ss) { s = +b.dataset.ss; apply(); } });
+    sync(); paint(); shades(); });
 }
 /* المساعدة: مكتبة الفيديوهات */
 const HCATS = [['start', 'البداية'], ['orders', 'الطلبات'], ['compare', 'المقارنة'], ['settings', 'الإعدادات'], ['other', 'أخرى']];
@@ -659,7 +681,7 @@ async function createCo(btn) {
   const pw = v('#e-pw'); if (pw.length < 8) return fail('كلمة المرور المؤقتة 8 أحرف على الأقل.');
   btn.disabled = true;
   try { let made = false; try { const u = await raw('/functions/v1/admin-users', { method: 'POST', body: JSON.stringify({ action: 'create_owner', email, name, password: pw }) }, await fresh()); made = !!(u && u.id); } catch (e) { if (/404|not found/i.test(String(e.status || e.message))) { fail('دالة admin-users لم تُحدَّث في Supabase بعد.'); btn.disabled = false; return; } throw e; }
-    const oid = await rpc('super_make_client', { p_email: email, p_slug: slug, p_name: name, p_public_name: (IDD && IDD.name) || name, p_brands: g.brands, p_features: features, p_status: dur === 'trial' ? 'trial' : 'active', p_expires: exp, p_plan: plan }); if (IDD && oid) { try { await rpc('super_company_identity', { p_owner: oid, p_public_name: IDD.name, p_logo: IDD.logo || null, p_accent: IDD.a, p_accent_light: IDD.al, p_accent_fill: IDD.af }); } catch (e) { toast('أُنشئت الشركة لكن تعذر حفظ الهوية، أعد المحاولة من تعديلها.'); } } IDD = null; toast('أُنشئت الشركة'); SEL = null; await load(); if (made) { const u = link(slug); ask('بيانات دخول مدير الشركة', 'الرابط: ' + u + '\nالبريد: ' + email + '\nكلمة المرور المؤقتة: ' + pw + '\nسيُطلب منه تغييرها عند أول دخول.', 'نسخ البيانات').then(async y => { if (y) { try { await navigator.clipboard.writeText('الرابط: ' + u + '\nالبريد: ' + email + '\nكلمة المرور المؤقتة: ' + pw); toast('نُسخت البيانات'); } catch (e) { } } }); } const c = LIST.find(x => x.slug === slug); if (c) { SEL = c.owner_id; redrawGrid(); } }
+    const oid = await rpc('super_make_client', { p_email: email, p_slug: slug, p_name: name, p_public_name: (IDD && IDD.name) || name, p_brands: g.brands, p_features: features, p_status: dur === 'trial' ? 'trial' : 'active', p_expires: exp, p_plan: plan }); if (IDD && oid) { try { await rpc('super_company_identity', { p_owner: oid, p_public_name: IDD.name, p_logo: IDD.logo || null, p_accent: IDD.a, p_accent_light: IDD.al, p_accent_fill: IDD.af }); } catch (e) { toast('أُنشئت الشركة لكن تعذر حفظ الهوية، أعد المحاولة من تعديلها.'); } } IDD = null; NEWF = null; toast('أُنشئت الشركة'); SEL = null; await load(); if (made) { const u = link(slug); ask('بيانات دخول مدير الشركة', 'الرابط: ' + u + '\nالبريد: ' + email + '\nكلمة المرور المؤقتة: ' + pw + '\nسيُطلب منه تغييرها عند أول دخول.', 'نسخ البيانات').then(async y => { if (y) { try { await navigator.clipboard.writeText('الرابط: ' + u + '\nالبريد: ' + email + '\nكلمة المرور المؤقتة: ' + pw); toast('نُسخت البيانات'); } catch (e) { } } }); } const c = LIST.find(x => x.slug === slug); if (c) { SEL = c.owner_id; redrawGrid(); } }
   catch (e) { fail(errTxt(e)); btn.disabled = false; }
 }
 
@@ -675,7 +697,7 @@ async function devOpen(owner) {
 async function doClick(a) {
   const k = a.dataset.a;
   if (k === 'pick') { SEL = a.dataset.o; redrawGrid(); }
-  else if (k === 'new') { SEL = 'new'; IDD = null; redrawGrid(); }
+  else if (k === 'new') { SEL = 'new'; IDD = null; NEWF = null; redrawGrid(); }
   else if (k === 'close') { SEL = null; redrawGrid(); }
   else if (k === 'view') { V = a.dataset.v; F = ''; Q = ''; SEL = null; if (V === 'log') { app.innerHTML = '<div class="skg"><div class="sk"></div></div>'; dr.hidden = true; await loadLog(); if (V !== 'log') return; } else if (V === 'help') { app.innerHTML = '<div class="skg"><div class="sk"></div></div>'; await loadHelp(); if (V !== 'help') return; } draw(); }
   else if (k === 'genpw') { const e = $('#e-pw'); if (e) e.value = genPw(); }
