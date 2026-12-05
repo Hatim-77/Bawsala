@@ -27,7 +27,7 @@ header.top{background:var(--top);color:#FBE9E1;position:sticky;top:0;z-index:20;
 .brand{display:flex;align-items:center;gap:12px}
 .brand svg{width:38px;height:38px;flex:none;display:block;border-radius:11px}
 .nm{font-size:24px;font-weight:900;line-height:1;white-space:nowrap}.nm .o{color:var(--bw-a)}.top .nm .o{color:#FF9E7A}
-.tabs{display:flex;gap:6px}
+.tabs{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.top .in>*{min-width:0}.brand,.tl{flex:none}
 .tabs button{white-space:nowrap;border:0;background:none;color:#D8BCCB;padding:9px 18px;font-weight:700;font-size:15.5px;cursor:pointer;border-radius:12px 12px 12px 3px}
 .tabs button.on{background:#FF9E7A;color:#4A1D3F;font-weight:900}
 .sp{flex:1}
@@ -39,7 +39,7 @@ header.top{background:var(--top);color:#FBE9E1;position:sticky;top:0;z-index:20;
 .bt.pk{background:#FF9E7A;color:#4A1D3F}.bt.bad{background:#C23A2A}
 .bo{display:inline-flex;align-items:center;justify-content:center;border:2px dashed var(--accent);background:none;color:var(--accent);font-weight:700;font-size:14.5px;padding:9px 16px;border-radius:14px;cursor:pointer;text-decoration:none;min-height:42px}
 .bo:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
-.lk{border:0;background:none;padding:0;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.lk{border:0;background:none;padding:0;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--accent);text-decoration:none}.lk:hover{opacity:.75}
 .lk.bad{color:var(--bad)}.lk.mu{color:var(--ink2);text-decoration:none}
 .note{color:var(--ink2);font-size:13px;margin:5px 0}
 /* الدخول */
@@ -84,6 +84,7 @@ html[data-theme="dark"] .sm{background:var(--panel2);color:var(--ink)}
 .sm .rw{display:flex;align-items:center;gap:9px;font-size:13.5px}.sm .rw .t{flex:1}.sm .rw .t span{color:var(--ink2)}
 .emp{grid-column:1/-1;border:2.5px dashed var(--line);border-radius:24px;padding:40px 20px;text-align:center;color:var(--ink2)}
 /* اللوحة اليسرى */
+#dr>*{flex-shrink:0}#dr>.spc{flex:1 0 0}#dr .lk,#dr .bo,#dr .bt{line-height:1.5}#dr{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 #dr h2{margin:0;font-size:32px;line-height:1.15}
 .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .dsl{color:var(--mute);font-size:13px;text-align:right}
@@ -132,6 +133,38 @@ html[data-theme="dark"] .sm{background:var(--panel2);color:var(--ink)}
 .lr .ld{font-size:13px;color:var(--ink2);line-height:1.8}.lr .ld div::before{content:"◆";font-size:7px;color:var(--tc);margin-inline-end:7px;vertical-align:middle}
 .lr time{flex:none;font-size:12.5px;color:var(--mute);padding-top:3px;white-space:nowrap}
 @media (max-width:620px){.lr{flex-wrap:wrap}.lr .lt{width:auto}}
+/* هوية الشركة */
+#idlg{max-width:820px;max-height:calc(100vh - 32px);overflow:auto}#i-pv{display:flex;flex-direction:column;gap:12px}#idlg .row{position:sticky;bottom:-22px;background:var(--panel);padding:12px 0 4px;margin-top:14px}
+.idg{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:760px){.idg{grid-template-columns:1fr}}
+.idf{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lgp{width:132px;height:72px;border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--mute);overflow:hidden;background:var(--panel2)}.lgp img{max-width:100%;max-height:100%;object-fit:contain}
+.rw2{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cpk{display:flex;gap:14px;flex-wrap:wrap}.cpk .cl{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-weight:700}
+.cw{width:54px;height:40px;border:2px solid var(--line);border-radius:12px 12px 12px 3px;cursor:pointer;padding:0;box-shadow:3px 3px 0 var(--sh)}
+.pgs{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px}
+.pgs figure{margin:0;flex:none;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.pgs canvas{height:150px;width:auto;border:1.5px solid var(--line);border-radius:8px;cursor:crosshair;background:#fff}
+.pkb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin-top:2px}.pkb i{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line);display:inline-block}
+.pkb button{border:2px solid var(--pl);background:none;color:var(--pl);font-weight:700;font-size:12px;padding:3px 9px;cursor:pointer;border-radius:10px 10px 10px 3px}.pkb button:hover{background:var(--pl);color:var(--pillink)}
+.pvw{display:flex;flex-direction:column;gap:12px}
+.pvb{border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;border:1.5px solid rgba(128,128,128,.3)}
+.pvb .pl{height:42px;display:flex;align-items:center}.pvb .pl img{max-height:42px;max-width:150px;object-fit:contain}
+.pvb b{font-size:17px}.pvb .pbtn{color:#fff;font-weight:900;font-size:13.5px;padding:8px 26px;border-radius:12px}.pvb .plk{font-size:12.5px;font-weight:700}
+/* منتقيات بتصميمنا: تاريخ ولون */
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.dtb{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;color:var(--ink);text-align:right}.dtb::after{content:"";width:9px;height:9px;background:var(--accent);transform:rotate(45deg)}
+.pop{position:fixed;z-index:300;width:292px;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:22px 22px 22px 5px;box-shadow:5px 5px 0 var(--sh);padding:14px}
+.pop .ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.pop .ph b{font-family:"Lalezar","Cairo",sans-serif;font-weight:400;font-size:21px}
+.pop .nv{width:32px;height:32px;border:2px solid var(--pl);background:none;color:var(--pl);cursor:pointer;font-size:17px;font-weight:700;border-radius:10px 10px 10px 3px;line-height:1}.pop .nv:hover{background:var(--pl);color:var(--pillink)}
+.pop .wk,.pop .dg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.pop .wk span{font-size:12px;color:var(--mute);font-weight:700;padding:3px 0}
+.pop .dg button{height:34px;border:0;background:none;color:var(--ink);font-family:"Lalezar","Cairo",sans-serif;font-size:16px;cursor:pointer;border-radius:10px 10px 10px 3px}
+.pop .dg button:hover{background:var(--panel2)}.pop .dg button.td{box-shadow:inset 0 0 0 1.5px var(--accent)}.pop .dg button.on{background:var(--pl);color:var(--pillink)}.pop .dg button.of{color:var(--mute)}
+.pop .pf{display:flex;justify-content:space-between;margin-top:10px;padding-top:9px;border-top:2px dotted var(--line)}
+.pop canvas{width:100%;height:150px;border-radius:12px;cursor:crosshair;display:block;touch-action:none}
+.pop .hue{position:relative;height:16px;margin:12px 0;border-radius:8px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);cursor:pointer;touch-action:none;direction:ltr}.pop .hue i{position:absolute;top:-3px;width:10px;height:22px;margin-left:-5px;border:2.5px solid #fff;border-radius:5px;box-shadow:0 0 0 1.5px rgba(0,0,0,.45)}
+.pop .hx{display:flex;gap:8px;align-items:center}.pop .hx input{flex:1;min-width:0;border:0;border-bottom:2px solid var(--line);background:none;padding:5px 0;outline:0;font-size:15px;direction:ltr;text-align:left}.pop .hx input:focus{border-bottom-color:var(--sel)}.pop .hx i{width:30px;height:30px;border-radius:9px 9px 9px 3px;border:1.5px solid var(--line)}
+.pop .pr{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pop .pr button{width:26px;height:26px;border:1.5px solid var(--line);border-radius:8px 8px 8px 2px;cursor:pointer;padding:0}
 /* حوار وتنبيه */
 dialog{border:0;border-radius:26px 26px 26px 6px;background:var(--panel);color:var(--ink);padding:26px 28px 22px;max-width:470px;width:calc(100% - 32px);box-shadow:8px 8px 0 var(--sel)}dialog::backdrop{background:rgba(26,13,23,.62)}
 dialog h3{margin:0 0 10px;font-size:30px;line-height:1.15;font-family:"Lalezar","Cairo",sans-serif;font-weight:400}
@@ -158,7 +191,7 @@ dialog .stt{display:flex;gap:24px;border-top:2px dotted var(--line);border-botto
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 @media (max-width:1180px){.grid,.skg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:999px){#dr:not(.on){display:none}#dr.on{position:fixed;inset:64px 0 0 0;width:auto;height:auto;z-index:30}.top .in{padding:0 14px;gap:12px}#app{padding:16px 14px 40px}.hd h1{font-size:36px}}
-@media (max-width:620px){.tabs button{padding:8px 11px;font-size:14px}.tl{font-size:12.5px}.grid,.skg{grid-template-columns:1fr}.brand .nm{display:none}.hd .q{width:100%}}
+@media (max-width:620px){.sp{display:none}.tabs{flex:1}.tabs button{padding:8px 11px;font-size:14px}.tl{font-size:12.5px}.grid,.skg{grid-template-columns:1fr}.brand .nm{display:none}.hd .q{width:100%}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -173,6 +206,7 @@ dialog .stt{display:flex;gap:24px;border-top:2px dotted var(--line);border-botto
 </div></header>
 <div class="shell"><main id="app"></main><aside id="dr" hidden></aside></div>
 <dialog id="dlg"><h3 id="dt"></h3><p class="note" id="dm" style="color:var(--ink);font-size:15px;line-height:1.9"></p><div class="row"><button class="bt" id="dy" type="button">متابعة</button><button class="lk mu" id="dn" type="button">إلغاء</button></div></dialog>
+<dialog id="idlg"></dialog>
 <dialog id="adlg"><h3 id="at"></h3><p class="note" style="color:var(--ink);font-size:15px;line-height:1.9">تنتقل الشركة إلى الأرشيف ويتوقف دخول مديرها وموظفيها فورًا. تبقى بياناتها كاملة محفوظة، ويمكنك استعادتها في أي وقت.</p><div class="stt" id="as"></div><div class="fl" style="margin-top:12px"><label for="ar">سبب الإنهاء (اختياري)</label><input id="ar" type="text" autocomplete="off" placeholder="مثال: انتهى التعاقد"></div><div class="row"><button class="bt bad" id="ay" type="button">أنهِ التعامل</button><button class="lk mu" id="an" type="button">تراجع</button></div></dialog>
 <script>
 'use strict';
@@ -184,7 +218,7 @@ const FEATS = [['stock', 'المخزون'], ['reports', 'التقارير'], ['v
 const OPTIN = ['gov', 'acc'];
 const BRANDS = [['n', 'نيسان'], ['t', 'تويوتا'], ['hy', 'هيونداي'], ['ki', 'كيا'], ['mi', 'ميتسوبيشي'], ['ge', 'جينيسيس']];
 /* الباقات: بوابة العملاء خارجها كلها وتُشغَّل لكل شركة على حدة */
-let PDB = false, LOG = [], LOGERR = '', HELP = [], HERR = '';
+let PDB = false, LOG = [], LOGERR = '', HELP = [], HERR = '', IDD = null, ID = null;
 let PLANS = {
   basic: { n: 'الأساسية', staff: 3, brands: 2, f: { stock: false, reports: false, vault: true, gov: false, acc: false } },
   advanced: { n: 'المتقدمة', staff: 10, brands: 4, f: { stock: true, reports: true, vault: true, gov: false, acc: false } },
@@ -215,7 +249,7 @@ async function fresh() { if (!S) throw new Error('no_session'); if (Date.now() >
 async function rpc(n, body) { return raw('/rest/v1/rpc/' + n, { method: 'POST', body: JSON.stringify(body || {}) }, await fresh()); }
 function out() { S = null; lsDel('bw.admin'); LIST = []; SEL = null; $('#out').hidden = true; $('#nav').hidden = true; dr.hidden = true; dr.classList.remove('on'); viewLogin(); }
 $('#out').onclick = async () => { if (await ask('تسجيل الخروج', 'هل تريد تسجيل الخروج من لوحة الإدارة؟', 'خروج')) out(); };
-const errTxt = e => { const m = String((e && (e.message || e.details)) || ''); return /no_help/.test(m) ? 'الفيديو غير موجود.' : /bw_help_url|check constraint/i.test(m) ? 'تحقق من الرابط (https) والعنوان.' : /user_not_found/.test(m) ? 'لا يوجد حساب بهذا البريد. اطلب من العميل إنشاء حساب من شاشة الدخول أولًا.' : /osoul_protected/.test(m) ? 'شركة أصول القطع محميّة ولا تُؤرشف.' : /forbidden/.test(m) ? 'هذه الصلاحية للمالك الأعلى فقط.' : /duplicate|23505|unique/i.test(m) ? 'الرمز أو الحساب مستخدم لشركة أخرى.' : /slug/.test(m) ? 'الرمز: أحرف إنجليزية صغيرة وأرقام وشرطة فقط (حرفان على الأقل).' : (e && e.status === 404) ? 'لم يُشغَّل ملف SQL المطلوب بعد (company.sql أو archive.sql).' : /Failed to fetch|NetworkError/i.test(m) ? 'تعذر الاتصال بالإنترنت.' : 'تعذر تنفيذ العملية.'; };
+const errTxt = e => { const m = String((e && (e.message || e.details)) || ''); return /bad_logo/.test(m) ? 'الشعار غير صالح أو كبير الحجم.' : /bad_color/.test(m) ? 'لون غير صالح.' : /bad_name/.test(m) ? 'الاسم من حرفين إلى ٦٠ حرفًا.' : /no_help/.test(m) ? 'الفيديو غير موجود.' : /bw_help_url|check constraint/i.test(m) ? 'تحقق من الرابط (https) والعنوان.' : /user_not_found/.test(m) ? 'لا يوجد حساب بهذا البريد. اطلب من العميل إنشاء حساب من شاشة الدخول أولًا.' : /osoul_protected/.test(m) ? 'شركة أصول القطع محميّة ولا تُؤرشف.' : /forbidden/.test(m) ? 'هذه الصلاحية للمالك الأعلى فقط.' : /duplicate|23505|unique/i.test(m) ? 'الرمز أو الحساب مستخدم لشركة أخرى.' : /slug/.test(m) ? 'الرمز: أحرف إنجليزية صغيرة وأرقام وشرطة فقط (حرفان على الأقل).' : (e && e.status === 404) ? 'لم يُشغَّل ملف SQL المطلوب بعد (company.sql أو archive.sql).' : /Failed to fetch|NetworkError/i.test(m) ? 'تعذر الاتصال بالإنترنت.' : 'تعذر تنفيذ العملية.'; };
 /* الدخول */
 function viewLogin() {
   dr.hidden = true; $('#nav').hidden = true;
@@ -308,7 +342,8 @@ function drEdit(c) {
     + `<div><div class="lbl">الباقة</div>${seg(PLANS[c.plan] ? c.plan : '')}<p class="note" id="pl-n"></p></div>`
     + `<div><div class="lbl">الأقسام</div><div class="mks">${FEATS.map(([k, n]) => mk(`data-f="${k}"`, n, OPTIN.includes(k) ? f[k] === true : f[k] !== false)).join('')}${mk('data-f="portal"', 'بوابة العملاء', f.portal !== false)}</div></div>`
     + `<div><div class="lbl" style="display:flex;justify-content:space-between"><span>الماركات</span><span id="bc" style="color:var(--accent)"></span></div><div class="mks c3">${BRANDS.map(([k, n]) => mk(`data-b="${k}"`, n, br.has(k))).join('')}</div></div>`
-    + `<div><div class="lbl">مدة الاشتراك</div><div class="xg"><button type="button" data-a="exp" data-d="30">+٣٠ يومًا</button><button type="button" data-a="exp" data-d="365">+سنة</button><button type="button" data-a="exp" data-d="0">بلا نهاية</button></div><input class="dt" id="e-ex" type="date" value="${esc(ex)}" aria-label="تاريخ انتهاء الاشتراك"></div>`
+    + `<div><div class="lbl">مدة الاشتراك</div><div class="xg"><button type="button" data-a="exp" data-d="30">+٣٠ يومًا</button><button type="button" data-a="exp" data-d="365">+سنة</button><button type="button" data-a="exp" data-d="0">بلا نهاية</button></div><input type="hidden" id="e-ex" value="${esc(ex)}"><button type="button" class="dt dtb" id="e-exb" data-a="dp" aria-label="تاريخ انتهاء الاشتراك">${ex ? esc(fmt(ex + 'T12:00:00')) : 'بلا نهاية'}</button></div>`
+    + `<button class="bo" data-a="ident" data-o="${esc(c.owner_id)}" type="button">هوية الشركة: الشعار والألوان</button>`
     + `<div class="dact"><a class="bt pk" href="${esc(link(c.slug))}" target="_blank" rel="noopener noreferrer">افتح برنامجها</a><button class="bo" data-a="link" data-s="${esc(c.slug)}" type="button">انسخ رابط الشركة</button></div>`
     + (c.status === 'trial' ? `<button class="lk" data-a="conv" data-o="${esc(c.owner_id)}" type="button" style="align-self:flex-start">حوّلها إلى اشتراك فعّال</button>` : '')
     + `<p class="err" id="er" hidden></p><div class="spc"></div>`
@@ -331,6 +366,7 @@ function drNew() {
     + `<div><div class="lbl">الباقة</div>${seg('basic')}<p class="note" id="pl-n"></p></div>`
     + `<div><div class="lbl" style="display:flex;justify-content:space-between"><span>الماركات</span><span id="bc" style="color:var(--accent)"></span></div><div class="mks c3">${BRANDS.map(([k, n], i) => mk(`data-b="${k}"`, n, i < 2)).join('')}</div></div>`
     + `<div><div class="lbl">مدة الاشتراك</div><div class="sg2">${[['trial', 'تجربة ١٤ يومًا'], ['30', '٣٠ يومًا'], ['365', 'سنة'], ['none', 'بلا نهاية']].map(([v, t], i) => `<label><input type="radio" name="dur" value="${v}" hidden${i === 0 ? ' checked' : ''}>${t}</label>`).join('')}</div></div>`
+    + `<button class="bo" data-a="ident" data-o="new" type="button">${IDD ? 'هوية الشركة: معتمدة ✓' : 'هوية الشركة: الشعار والألوان'}</button>`
     + `<p class="err" id="er" hidden></p><div class="spc"></div><button class="bt" data-a="create" type="button">إنشاء الشركة</button>`;
 }
 function planApply(k, fill) {
@@ -391,6 +427,121 @@ async function savePlan(btn) {
     toast(apply ? 'حُفظت الباقة وطُبّقت على ' + N((r && r.applied) || 0) + ' شركة' : 'حُفظت الباقة'); drawPlans(); }
   catch (e) { fail(errTxt(e)); btn.disabled = false; }
 }
+/* هوية الشركة: الشعار والألوان وملف الهوية */
+const hx = n => Math.round(n).toString(16).padStart(2, '0');
+const toHex = (r, g, b) => '#' + hx(r) + hx(g) + hx(b);
+const fromHex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0; if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, s, l]; }
+function hsl2hex(h, s, l) { const f = n => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; return toHex(f(0), f(8), f(4)); }
+/* من الشعار: أكثر لون نابض حضورًا (نتجاهل الأبيض والأسود والرمادي والشفاف) */
+function idDerive(dataUrl) {
+  return new Promise(ok => { const im = new Image(); im.onerror = () => ok(null); im.onload = () => {
+    const c = document.createElement('canvas'), w = c.width = Math.min(120, im.width || 1), h = c.height = Math.max(1, Math.round(w * (im.height || 1) / (im.width || 1))); const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+    let d; try { d = x.getImageData(0, 0, w, h).data; } catch (e) { return ok(null); }
+    const B = {}; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 140) continue; const [hh, s, l] = rgb2hsl(d[i], d[i + 1], d[i + 2]); if (s < .28 || l < .14 || l > .9) continue; const k = Math.round(hh * 24) % 24; const b = B[k] || (B[k] = { n: 0, s: 0, h: 0, hs: 0, hc: 0 }); b.n += s; b.s += s; b.hs += Math.sin(hh * 6.2832) * s; b.hc += Math.cos(hh * 6.2832) * s; }
+    const top = Object.values(B).sort((a, b) => b.n - a.n)[0]; if (!top) return ok(null);
+    let H = Math.atan2(top.hs, top.hc) / 6.2832; if (H < 0) H += 1; const S = Math.max(.55, Math.min(.88, top.s / Math.max(1, top.n) * 1.0 + .05));
+    ok({ a: hsl2hex(H, S, .62), al: hsl2hex(H, S, .42), af: hsl2hex(H, S, .46) }); }; im.src = dataUrl; });
+}
+function idLogoFit(file) {
+  return new Promise((ok, no) => { const fr = new FileReader(); fr.onerror = () => no(new Error('read')); fr.onload = () => { const im = new Image(); im.onerror = () => no(new Error('img')); im.onload = () => {
+    let w = 420, h = Math.round(im.height * w / (im.width || 1)); if (h > 140) { h = 140; w = Math.round(im.width * h / (im.height || 1)); } if (!w || !h) return no(new Error('img'));
+    let u = ''; for (let t = 0; t < 4; t++) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); u = c.toDataURL('image/png'); if (u.length <= 280000) break; w *= .7; h *= .7; }
+    if (u.length > 280000) return no(new Error('big')); ok(u); }; im.src = fr.result; }; fr.readAsDataURL(file); });
+}
+const idDefault = () => ({ name: '', logo: '', a: '#E2663F', al: '#C94F2B', af: '#C94F2B', mode: 'manual', pick: null });
+async function idOpen(owner) {
+  const d = $('#idlg');
+  if (owner === 'new') { ID = Object.assign(idDefault(), IDD || {}, { owner: 'new' }); if (!ID.name) ID.name = (($('#e-name') || {}).value || '').trim(); }
+  else { try { const r = await rpc('super_company_identity_get', { p_owner: owner }); ID = { owner, name: r.public_name || '', logo: r.logo || '', a: r.accent, al: r.accent_light, af: r.accent_fill, mode: 'manual', pick: null }; } catch (e) { return toast(/404|PGRST/.test(String(e.status || e.message)) ? 'لم يُشغَّل ملف identity.sql بعد.' : errTxt(e)); } }
+  idDraw(); if (!d.open) d.showModal();
+}
+function idPrev() {
+  const box = (bg, ink, ac, t) => `<div class="pvb" style="background:${bg};color:${ink}"><div class="pl">${ID.logo ? `<img alt="" src="${esc(ID.logo)}">` : `<span style="color:${ac};font-weight:900">${esc((ID.name || '؟').slice(0, 2))}</span>`}</div><b>${esc(ID.name || 'اسم الشركة')}</b><span class="pbtn" style="background:${ID.af}">دخول</span><span class="plk" style="color:${ac}">${t}</span></div>`;
+  return box('#171719', '#f3f1ee', ID.a, 'الوضع الداكن') + box('#ffffff', '#1c1c1e', ID.al, 'الوضع الفاتح');
+}
+function idDraw() {
+  const d = $('#idlg'), col = (id, v, t) => `<div class="cl">${t}<button type="button" class="cw" id="${id}" data-a="cpick" data-t="${id.slice(2)}" style="background:${esc(v)}" aria-label="${t}"></button></div>`;
+  d.innerHTML = `<h3>هوية الشركة</h3><div class="idg"><div class="idf">`
+    + `<div class="fl"><label for="i-n">الاسم الظاهر للعملاء</label><input id="i-n" type="text" maxlength="60" value="${esc(ID.name)}" autocomplete="off"></div>`
+    + `<div><div class="lbl">الشعار (يُفضّل بخلفية شفافة)</div><div class="rw2"><span class="lgp" id="i-lp">${ID.logo ? `<img alt="" src="${esc(ID.logo)}">` : 'بلا شعار'}</span><label class="bo" for="i-lf">اختيار صورة</label><input id="i-lf" type="file" accept="image/*" hidden><button class="lk mu" type="button" data-a="idlx">إزالة</button></div></div>`
+    + `<div><div class="lbl">الألوان</div><div class="sg2" style="margin-bottom:10px"><label><input type="radio" name="icm" value="auto" hidden${ID.mode === 'auto' ? ' checked' : ''}>من الشعار تلقائيًا</label><label><input type="radio" name="icm" value="manual" hidden${ID.mode === 'manual' ? ' checked' : ''}>أختارها بنفسي</label></div><div class="cpk">${col('i-a', ID.a, 'الوضع الداكن')}${col('i-al', ID.al, 'الوضع الفاتح')}${col('i-af', ID.af, 'الأزرار')}</div></div>`
+    + `<div><div class="lbl">ملف الهوية (PDF أو صور) لالتقاط الألوان منه</div><div class="rw2"><label class="bo" for="i-bf">ارفع الملف</label><input id="i-bf" type="file" accept="application/pdf,image/*" multiple hidden><span class="note" id="i-bs">اضغط على أي لون داخل الصفحة لتلتقطه. الملف لا يُحفظ.</span></div><div class="pgs" id="i-pg"></div><div class="pkb" id="i-pk" hidden></div></div>`
+    + `<p class="err" id="i-er" hidden></p></div><div class="pvw"><div class="lbl">معاينة</div><div id="i-pv">${idPrev()}</div></div></div>`
+    + `<div class="row"><button class="bt" data-a="idsave" type="button">${ID.owner === 'new' ? 'اعتمد الهوية' : 'حفظ الهوية'}</button><button class="lk mu" data-a="idclose" type="button">إلغاء</button></div>`;
+}
+const idRef = () => { const pv = $('#i-pv'); if (pv) pv.innerHTML = idPrev(); ['a', 'al', 'af'].forEach(k => { const e = $('#i-' + k); if (e) e.style.background = ID[k]; }); };
+async function idAuto() { if (ID.mode !== 'auto' || !ID.logo) return; const r = await idDerive(ID.logo); if (r) { Object.assign(ID, r); idRef(); } else { const e = $('#i-er'); if (e) { e.textContent = 'لم أجد لونًا مميزًا في الشعار، اختر الألوان بنفسك.'; e.hidden = false; } } }
+let pdfP = null;
+const pdfLoad = () => pdfP || (pdfP = new Promise((ok, no) => { if (window.pdfjsLib) return ok(window.pdfjsLib); const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'; sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; ok(window.pdfjsLib); }; sc.onerror = () => { pdfP = null; no(new Error('pdfjs')); }; document.head.appendChild(sc); }));
+async function idFiles(files) {
+  const host = $('#i-pg'), st = $('#i-bs'); host.innerHTML = ''; st.textContent = 'جارٍ التحضير…';
+  const addCanvas = (cv, isImg, src) => { const f = document.createElement('figure'); f.appendChild(cv); if (isImg) { const b = document.createElement('button'); b.type = 'button'; b.className = 'lk'; b.textContent = 'اجعلها الشعار'; b.onclick = async () => { try { const blob = await (await fetch(src)).blob(); ID.logo = await idLogoFit(blob); $('#i-lp').innerHTML = `<img alt="" src="${esc(ID.logo)}">`; idRef(); await idAuto(); } catch (e) { toast('تعذر استعمال الصورة شعارًا'); } }; f.appendChild(b); } host.appendChild(f);
+    cv.onclick = ev => { const r = cv.getBoundingClientRect(), x = Math.floor((ev.clientX - r.left) * cv.width / r.width), y = Math.floor((ev.clientY - r.top) * cv.height / r.height); try { const p = cv.getContext('2d').getImageData(x, y, 1, 1).data; ID.pick = toHex(p[0], p[1], p[2]); idPick(); } catch (e) { } }; };
+  try { for (const f of files) {
+    if (f.type === 'application/pdf') { const lib = await pdfLoad(), pdf = await lib.getDocument({ data: await f.arrayBuffer() }).promise; for (let i = 1; i <= Math.min(pdf.numPages, 8); i++) { const pg = await pdf.getPage(i), vp = pg.getViewport({ scale: 1.3 }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; addCanvas(cv, false); } }
+    else if (/^image\//.test(f.type)) { const u = URL.createObjectURL(f), im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = u; }); const k = Math.min(1, 700 / (im.width || 700)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height); addCanvas(cv, true, u); } }
+    st.textContent = host.children.length ? 'اضغط على أي لون داخل الصفحة لتلتقطه.' : 'لا توجد صفحات.'; }
+  catch (e) { st.textContent = e && e.message === 'pdfjs' ? 'تعذر تحميل قارئ PDF، تأكد من الاتصال أو ارفع صورًا.' : 'تعذر قراءة الملف.'; }
+}
+function idPick() { const k = $('#i-pk'); if (!k || !ID.pick) return; k.hidden = false; k.innerHTML = `<i style="background:${ID.pick}"></i><b dir="ltr">${ID.pick}</b><span>اجعله:</span><button type="button" data-a="idset" data-t="a">الداكن</button><button type="button" data-a="idset" data-t="al">الفاتح</button><button type="button" data-a="idset" data-t="af">الأزرار</button>`; }
+async function idSave(btn) {
+  const er = $('#i-er'), bad = m => { er.textContent = m; er.hidden = false; }, name = ($('#i-n').value || '').trim(); ID.name = name;
+  if (name.length < 2 || name.length > 60) return bad('اكتب اسمًا من حرفين إلى ٦٠ حرفًا.');
+  if (ID.owner === 'new') { IDD = { name, logo: ID.logo, a: ID.a, al: ID.al, af: ID.af, mode: ID.mode }; $('#idlg').close(); toast('اعتُمدت الهوية وتُطبَّق عند إنشاء الشركة'); if (SEL === 'new') drawer(); return; }
+  const c = LIST.find(x => x.owner_id === ID.owner);
+  if (c && isOsoul(c) && !await ask('تعديل هوية أصول', 'هذه شركتك الرئيسية، وتغيير هويتها يظهر لموظفيها وعملائها فورًا. متابعة؟', 'حفظ')) return;
+  btn.disabled = true;
+  try { await rpc('super_company_identity', { p_owner: ID.owner, p_public_name: name, p_logo: ID.logo || null, p_accent: ID.a, p_accent_light: ID.al, p_accent_fill: ID.af }); $('#idlg').close(); toast('حُفظت هوية الشركة'); await load(); }
+  catch (e) { bad(errTxt(e)); btn.disabled = false; }
+}
+{ const d = $('#idlg');
+  d.addEventListener('change', async ev => { const t = ev.target; if (!ID) return;
+    if (t.id === 'i-lf' && t.files[0]) { try { ID.logo = await idLogoFit(t.files[0]); $('#i-lp').innerHTML = `<img alt="" src="${esc(ID.logo)}">`; if (!ID.name) { /* لا نغيّر الاسم */ } if (ID.mode !== 'manual') await idAuto(); else idRef(); } catch (e) { const er = $('#i-er'); er.textContent = e && e.message === 'big' ? 'حجم الشعار كبير، اختر صورة أصغر.' : 'تعذر قراءة الصورة.'; er.hidden = false; } t.value = ''; }
+    else if (t.id === 'i-bf' && t.files.length) { await idFiles([...t.files]); t.value = ''; }
+    else if (t.name === 'icm') { ID.mode = t.value; if (t.value === 'auto') await idAuto(); }
+  });
+  d.addEventListener('input', ev => { if (ev.target.id === 'i-n' && ID) { ID.name = ev.target.value; const pv = $('#i-pv'); if (pv) pv.innerHTML = idPrev(); } });
+}
+/* منتقيات بتصميمنا */
+let POP = null;
+const popClose = () => { if (POP) { POP.el.remove(); POP = null; } };
+function popOpen(anchor, html, bind) {
+  popClose(); const el = document.createElement('div'); el.className = 'pop'; el.innerHTML = html; (document.querySelector('dialog[open]') || document.body).appendChild(el);
+  POP = { el, anchor }; bind(el);
+  const r = anchor.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight; let x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), y = r.bottom + 8; if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 8);
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+}
+document.addEventListener('pointerdown', e => { if (POP && !POP.el.contains(e.target) && !POP.anchor.contains(e.target)) popClose(); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && POP) { e.preventDefault(); e.stopPropagation(); popClose(); } }, true);
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'], WKD = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'];
+const iso = (y, m, d) => y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+function exSet(v) { const e = $('#e-ex'), b = $('#e-exb'); if (e) e.value = v; if (b) b.textContent = v ? fmt(v + 'T12:00:00') : 'بلا نهاية'; }
+function dpOpen(anchor) {
+  const cur = ($('#e-ex') || {}).value, base = cur ? new Date(cur + 'T12:00:00') : new Date(); let y = base.getFullYear(), m = base.getMonth();
+  const now = new Date(), tdy = iso(now.getFullYear(), now.getMonth(), now.getDate());
+  const draw = el => { const first = (new Date(y, m, 1).getDay() + 1) % 7, dim = new Date(y, m + 1, 0).getDate(); let cells = ''; for (let i = 0; i < first; i++) cells += '<span></span>'; for (let d = 1; d <= dim; d++) { const v = iso(y, m, d); cells += `<button type="button" data-v="${v}" class="${v === cur ? 'on' : v === tdy ? 'td' : ''}">${N(d)}</button>`; }
+    el.innerHTML = `<div class="ph"><button class="nv" type="button" data-n="1" aria-label="الشهر التالي">›</button><b>${MONTHS[m]} ${N(y)}</b><button class="nv" type="button" data-n="-1" aria-label="الشهر السابق">‹</button></div><div class="wk">${WKD.map(x => `<span>${x}</span>`).join('')}</div><div class="dg">${cells}</div><div class="pf"><button class="lk" type="button" data-t="1">اليوم</button><button class="lk mu" type="button" data-c="1">بلا نهاية</button></div>`; };
+  popOpen(anchor, '', el => { draw(el); el.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.n) { m += +b.dataset.n; if (m > 11) { m = 0; y++; } if (m < 0) { m = 11; y--; } draw(el); } else if (b.dataset.v) { exSet(b.dataset.v); popClose(); } else if (b.dataset.t) { exSet(tdy); popClose(); } else if (b.dataset.c) { exSet(''); popClose(); } }); });
+}
+const rgb2hsv = hex => { const [r, g, b] = fromHex(hex).map(x => x / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0; if (d) { h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, mx ? d / mx : 0, mx]; };
+const hsv2hex = (h, s, v) => { const f = n => { const k = (n + h * 6) % 6; return (v - v * s * Math.max(0, Math.min(k, 4 - k, 1))) * 255; }; return toHex(f(5), f(3), f(1)); };
+function idColor(k, hex) { ID[k] = hex; ID.mode = 'manual'; const r = document.querySelector('#idlg input[name=icm][value=manual]'); if (r) r.checked = true; idRef(); }
+const PRESET = ['#E2663F', '#C94F2B', '#B8472A', '#E0A526', '#3FB27F', '#2FB7B0', '#5B9BFF', '#1478C8', '#8E6BD1', '#C77DBA', '#4A1D3F', '#222222'];
+function cpOpen(anchor) {
+  const k = anchor.dataset.t; let [h, s, v] = rgb2hsv(ID[k] || '#E2663F');
+  popOpen(anchor, `<canvas width="264" height="150"></canvas><div class="hue"><i></i></div><div class="hx"><i></i><input type="text" maxlength="7" aria-label="رمز اللون"></div><div class="pr">${PRESET.map(c => `<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>`, el => {
+    const cv = el.querySelector('canvas'), x = cv.getContext('2d'), hue = el.querySelector('.hue'), th = hue.querySelector('i'), inp = el.querySelector('input'), sw = el.querySelector('.hx i');
+    const paint = () => { x.clearRect(0, 0, 264, 150); x.fillStyle = hsv2hex(h, 1, 1); x.fillRect(0, 0, 264, 150); let g = x.createLinearGradient(0, 0, 264, 0); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 264, 150); g = x.createLinearGradient(0, 0, 0, 150); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 264, 150); x.beginPath(); x.arc(s * 264, (1 - v) * 150, 7, 0, 6.2832); x.lineWidth = 2.5; x.strokeStyle = '#fff'; x.stroke(); x.lineWidth = 1; x.strokeStyle = 'rgba(0,0,0,.5)'; x.beginPath(); x.arc(s * 264, (1 - v) * 150, 8.5, 0, 6.2832); x.stroke(); th.style.left = (h * 100) + '%'; };
+    const apply = (typed) => { const hex = hsv2hex(h, s, v); sw.style.background = hex; if (!typed) inp.value = hex.toUpperCase(); idColor(k, hex); paint(); };
+    const drag = (node, fn) => { node.addEventListener('pointerdown', e => { node.setPointerCapture(e.pointerId); fn(e); const mv = ev => fn(ev), up = () => { node.removeEventListener('pointermove', mv); node.removeEventListener('pointerup', up); }; node.addEventListener('pointermove', mv); node.addEventListener('pointerup', up); }); };
+    drag(cv, e => { const r = cv.getBoundingClientRect(); s = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); v = 1 - Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); apply(); });
+    drag(hue, e => { const r = hue.getBoundingClientRect(); h = Math.max(0, Math.min(.999, (e.clientX - r.left) / r.width)); apply(); });
+    inp.addEventListener('input', () => { const t = inp.value.trim(); if (/^#[0-9a-fA-F]{6}$/.test(t)) { [h, s, v] = rgb2hsv(t); apply(true); } });
+    el.querySelector('.pr').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { [h, s, v] = rgb2hsv(b.dataset.c); apply(); } });
+    inp.value = (ID[k] || '').toUpperCase(); sw.style.background = ID[k]; paint(); });
+}
 /* المساعدة: مكتبة الفيديوهات */
 const HCATS = [['start', 'البداية'], ['orders', 'الطلبات'], ['compare', 'المقارنة'], ['settings', 'الإعدادات'], ['other', 'أخرى']];
 const hcat = k => (HCATS.find(x => x[0] === k) || HCATS[4])[1];
@@ -437,13 +588,14 @@ async function saveHelp(btn) {
   catch (e) { fail(errTxt(e)); btn.disabled = false; }
 }
 /* السجل */
-const ACT = { create: ['إنشاء', '#3FB27F', 'أُنشئت الشركة'], edit: ['تعديل', '#5B9BFF', 'عُدّلت بيانات الشركة'], plan: ['تغيير باقة', '#8E6BD1', 'غُيّرت باقة الشركة'], suspend: ['تعليق', '#E5604F', 'عُلّقت الشركة'], activate: ['تفعيل', '#2FB7B0', 'أُعيد تفعيل الشركة'], expiry: ['المدة', '#E0A526', 'غُيّرت مدة الاشتراك'], archive: ['أرشفة', '#9A8793', 'نُقلت إلى الأرشيف'], restore: ['استعادة', '#D9759B', 'استُعيدت من الأرشيف'], plan_edit: ['تعديل باقة', '#E2663F', 'عُدّلت الباقة'], help_add: ['فيديو جديد', '#C9A227', 'أُضيف فيديو مساعدة'], help_edit: ['تعديل فيديو', '#4F8F6B', 'عُدّل فيديو مساعدة'], help_del: ['حذف فيديو', '#B04A6B', 'حُذف فيديو مساعدة'] };
+const ACT = { create: ['إنشاء', '#3FB27F', 'أُنشئت الشركة'], edit: ['تعديل', '#5B9BFF', 'عُدّلت بيانات الشركة'], plan: ['تغيير باقة', '#8E6BD1', 'غُيّرت باقة الشركة'], suspend: ['تعليق', '#E5604F', 'عُلّقت الشركة'], activate: ['تفعيل', '#2FB7B0', 'أُعيد تفعيل الشركة'], expiry: ['المدة', '#E0A526', 'غُيّرت مدة الاشتراك'], archive: ['أرشفة', '#9A8793', 'نُقلت إلى الأرشيف'], restore: ['استعادة', '#D9759B', 'استُعيدت من الأرشيف'], plan_edit: ['تعديل باقة', '#E2663F', 'عُدّلت الباقة'], identity: ['الهوية', '#5E8F3A', 'عُدّلت هوية الشركة'], help_add: ['فيديو جديد', '#C9A227', 'أُضيف فيديو مساعدة'], help_edit: ['تعديل فيديو', '#4F8F6B', 'عُدّل فيديو مساعدة'], help_del: ['حذف فيديو', '#B04A6B', 'حُذف فيديو مساعدة'] };
 const STN = { active: 'فعّالة', trial: 'تجريبية', suspended: 'موقوفة' };
 const featN = k => k === 'portal' ? 'بوابة العملاء' : ((FEATS.find(x => x[0] === k) || [])[1] || k);
 const dv = v => v ? fmt(v) : 'بلا نهاية';
 function logLines(a) {
   const d = a.details || {}, L = [];
   if (a.action === 'create') { if (d.plan) L.push('الباقة: ' + planName(d.plan)); if (d.email) L.push('المدير: ' + d.email); return L; }
+  if (a.action === 'identity') { L.push('تغيّر: ' + ((d.parts || []).join('، ') || '—')); return L; }
   if (a.action === 'archive') { L.push('السبب: ' + (d.reason || 'لم يُذكر')); return L; }
   const c = d.changes || {};
   if (c.status) L.push('الحالة: ' + (STN[c.status.from] || c.status.from) + ' ← ' + (STN[c.status.to] || c.status.to));
@@ -501,15 +653,20 @@ async function createCo(btn) {
   const dur = (document.querySelector('input[name=dur]:checked') || {}).value || 'trial', add = { trial: 14, 30: 30, 365: 365 }[dur], exp = add ? new Date(Date.now() + add * 864e5).toISOString() : null;
   const features = Object.assign({}, pp.f, { portal: false });
   btn.disabled = true;
-  try { await rpc('super_make_client', { p_email: email, p_slug: slug, p_name: name, p_public_name: name, p_brands: g.brands, p_features: features, p_status: dur === 'trial' ? 'trial' : 'active', p_expires: exp, p_plan: plan }); toast('أُنشئت الشركة'); SEL = null; await load(); const c = LIST.find(x => x.slug === slug); if (c) { SEL = c.owner_id; redrawGrid(); } }
+  try { const oid = await rpc('super_make_client', { p_email: email, p_slug: slug, p_name: name, p_public_name: (IDD && IDD.name) || name, p_brands: g.brands, p_features: features, p_status: dur === 'trial' ? 'trial' : 'active', p_expires: exp, p_plan: plan }); if (IDD && oid) { try { await rpc('super_company_identity', { p_owner: oid, p_public_name: IDD.name, p_logo: IDD.logo || null, p_accent: IDD.a, p_accent_light: IDD.al, p_accent_fill: IDD.af }); } catch (e) { toast('أُنشئت الشركة لكن تعذر حفظ الهوية، أعد المحاولة من تعديلها.'); } } IDD = null; toast('أُنشئت الشركة'); SEL = null; await load(); const c = LIST.find(x => x.slug === slug); if (c) { SEL = c.owner_id; redrawGrid(); } }
   catch (e) { fail(errTxt(e)); btn.disabled = false; }
 }
 async function doClick(a) {
   const k = a.dataset.a;
   if (k === 'pick') { SEL = a.dataset.o; redrawGrid(); }
-  else if (k === 'new') { SEL = 'new'; redrawGrid(); }
+  else if (k === 'new') { SEL = 'new'; IDD = null; redrawGrid(); }
   else if (k === 'close') { SEL = null; redrawGrid(); }
   else if (k === 'view') { V = a.dataset.v; F = ''; Q = ''; SEL = null; if (V === 'log') { app.innerHTML = '<div class="skg"><div class="sk"></div></div>'; dr.hidden = true; await loadLog(); if (V !== 'log') return; } else if (V === 'help') { app.innerHTML = '<div class="skg"><div class="sk"></div></div>'; await loadHelp(); if (V !== 'help') return; } draw(); }
+  else if (k === 'ident') await idOpen(a.dataset.o);
+  else if (k === 'idsave') await idSave(a);
+  else if (k === 'idclose') $('#idlg').close();
+  else if (k === 'idlx') { if (ID) { ID.logo = ''; $('#i-lp').textContent = 'بلا شعار'; idRef(); } }
+  else if (k === 'idset') { if (ID && ID.pick) { ID[a.dataset.t] = ID.pick; ID.mode = 'manual'; const r = document.querySelector('#idlg input[name=icm][value=manual]'); if (r) r.checked = true; idRef(); } }
   else if (k === 'hnew') { SEL = 'new'; drawHelp(); }
   else if (k === 'hpick') { SEL = a.dataset.k; drawHelp(); }
   else if (k === 'hsave') await saveHelp(a);
@@ -528,7 +685,9 @@ async function doClick(a) {
   else if (k === 'conv') await quick(a.dataset.o, { p_status: 'active' }, 'تحوّلت إلى اشتراك فعّال');
   else if (k === 'arch') { const c = LIST.find(x => x.owner_id === a.dataset.o); if (!c || isOsoul(c)) return toast('شركة أصول القطع محميّة ولا تُؤرشف.'); const why = await askArchive(c); if (why === null) return; try { await rpc('super_company_archive', { p_owner: c.owner_id, p_archive: true, p_reason: why }); toast('نُقلت الشركة إلى الأرشيف'); SEL = null; await load(); } catch (e) { toast(errTxt(e)); } }
   else if (k === 'rest') { try { await rpc('super_company_archive', { p_owner: a.dataset.o, p_archive: false, p_reason: null }); toast('استُعيدت الشركة موقوفة'); SEL = null; V = 'list'; await load(); } catch (e) { toast(errTxt(e)); } }
-  else if (k === 'exp') { const e = $('#e-ex'), n = +a.dataset.d; if (!n) e.value = ''; else { const cur = e.value ? new Date(e.value).getTime() : 0, base = Math.max(Date.now(), cur); e.value = new Date(base + n * 864e5).toISOString().slice(0, 10); } }
+  else if (k === 'exp') { const e = $('#e-ex'), n = +a.dataset.d; if (!n) exSet(''); else { const cur = e.value ? new Date(e.value + 'T12:00:00').getTime() : 0, base = Math.max(Date.now(), cur); exSet(new Date(base + n * 864e5).toISOString().slice(0, 10)); } }
+  else if (k === 'dp') dpOpen(a);
+  else if (k === 'cpick') cpOpen(a);
 }
 document.addEventListener('click', ev => { const a = ev.target.closest('[data-a]'); if (!a) return; if (a.dataset.a === 'pick' && ev.target.closest('button,a,input,label')) return; doClick(a); });
 document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('.co[data-a=pick],.pc[data-a=ppick],.pc[data-a=hpick]')) { ev.preventDefault(); doClick(ev.target); } });
