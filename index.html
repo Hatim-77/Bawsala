@@ -166,7 +166,7 @@ dialog .stt{display:flex;gap:24px;border-top:2px dotted var(--line);border-botto
 <div id="intro" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="sq" width="200" height="200" rx="44" style="fill:var(--mk-bg)"/><rect class="b1" x="44" y="46" width="118" height="30" rx="15" style="fill:var(--mk-bar)"/><rect class="b3" x="70" y="124" width="92" height="30" rx="15" style="fill:var(--mk-bar)"/><rect class="b2" x="98" y="85" width="64" height="30" rx="15" style="fill:var(--mk-mid)"/><path class="st" d="M139 87Q142.2 96.8 152 100Q142.2 103.2 139 113Q135.8 103.2 126 100Q135.8 96.8 139 87Z" style="fill:var(--mk-st)"/></svg><div class="w">ب<span class="o">و</span>صلة</div><div class="t">إدارة الشركات</div></div>
 <header class="top"><div class="in">
   <div class="brand"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="44" style="fill:var(--mk-bg)"/><rect x="44" y="46" width="118" height="30" rx="15" style="fill:var(--mk-bar)"/><rect x="70" y="124" width="92" height="30" rx="15" style="fill:var(--mk-bar)"/><rect x="98" y="85" width="64" height="30" rx="15" style="fill:var(--mk-mid)"/><path d="M139 87Q142.2 96.8 152 100Q142.2 103.2 139 113Q135.8 103.2 126 100Q135.8 96.8 139 87Z" style="fill:var(--mk-st)"/></svg><div class="nm">ب<span class="o">و</span>صلة</div></div>
-  <nav class="tabs" id="nav" hidden><button type="button" data-a="view" data-v="list">الشركات</button><button type="button" data-a="view" data-v="plans">الباقات</button><button type="button" data-a="view" data-v="log">السجل</button><button type="button" data-a="view" data-v="arch" id="tarch">الأرشيف</button></nav>
+  <nav class="tabs" id="nav" hidden><button type="button" data-a="view" data-v="list">الشركات</button><button type="button" data-a="view" data-v="plans">الباقات</button><button type="button" data-a="view" data-v="help">المساعدة</button><button type="button" data-a="view" data-v="log">السجل</button><button type="button" data-a="view" data-v="arch" id="tarch">الأرشيف</button></nav>
   <span class="sp"></span>
   <button class="tl" id="th" type="button" title="تبديل المظهر">المظهر</button>
   <button class="tl" id="out" type="button" hidden>تسجيل الخروج</button>
@@ -179,12 +179,12 @@ dialog .stt{display:flex;gap:24px;border-top:2px dotted var(--line);border-botto
 const URL_ = 'https://vfolxamiflablfoekbhd.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmb2x4YW1pZmxhYmxmb2VrYmhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MjY3NjEsImV4cCI6MjExMTAwMjc2MX0.ffmy79luRsRHI32HqvNEtDWKG0WMv4YJoa9f8yPBG5s';
 /* مكان برنامج الشركات (يُبنى منه رابط كل شركة). غيّره هنا فقط عند نقل البرنامج إلى مستودع أو نطاق آخر */
-const APP_URL = 'https://hatim-77.github.io/OsoulWeb/';
+const APP_URL = 'https://hatim-77.github.io/BawsalaApp/';
 const FEATS = [['stock', 'المخزون'], ['reports', 'التقارير'], ['vault', 'الملفات'], ['gov', 'الدوائر الحكومية'], ['acc', 'النظام المحاسبي']];
 const OPTIN = ['gov', 'acc'];
 const BRANDS = [['n', 'نيسان'], ['t', 'تويوتا'], ['hy', 'هيونداي'], ['ki', 'كيا'], ['mi', 'ميتسوبيشي'], ['ge', 'جينيسيس']];
 /* الباقات: بوابة العملاء خارجها كلها وتُشغَّل لكل شركة على حدة */
-let PDB = false, LOG = [], LOGERR = '';
+let PDB = false, LOG = [], LOGERR = '', HELP = [], HERR = '';
 let PLANS = {
   basic: { n: 'الأساسية', staff: 3, brands: 2, f: { stock: false, reports: false, vault: true, gov: false, acc: false } },
   advanced: { n: 'المتقدمة', staff: 10, brands: 4, f: { stock: true, reports: true, vault: true, gov: false, acc: false } },
@@ -215,7 +215,7 @@ async function fresh() { if (!S) throw new Error('no_session'); if (Date.now() >
 async function rpc(n, body) { return raw('/rest/v1/rpc/' + n, { method: 'POST', body: JSON.stringify(body || {}) }, await fresh()); }
 function out() { S = null; lsDel('bw.admin'); LIST = []; SEL = null; $('#out').hidden = true; $('#nav').hidden = true; dr.hidden = true; dr.classList.remove('on'); viewLogin(); }
 $('#out').onclick = async () => { if (await ask('تسجيل الخروج', 'هل تريد تسجيل الخروج من لوحة الإدارة؟', 'خروج')) out(); };
-const errTxt = e => { const m = String((e && (e.message || e.details)) || ''); return /user_not_found/.test(m) ? 'لا يوجد حساب بهذا البريد. اطلب من العميل إنشاء حساب من شاشة الدخول أولًا.' : /osoul_protected/.test(m) ? 'شركة أصول القطع محميّة ولا تُؤرشف.' : /forbidden/.test(m) ? 'هذه الصلاحية للمالك الأعلى فقط.' : /duplicate|23505|unique/i.test(m) ? 'الرمز أو الحساب مستخدم لشركة أخرى.' : /slug/.test(m) ? 'الرمز: أحرف إنجليزية صغيرة وأرقام وشرطة فقط (حرفان على الأقل).' : (e && e.status === 404) ? 'لم يُشغَّل ملف SQL المطلوب بعد (company.sql أو archive.sql).' : /Failed to fetch|NetworkError/i.test(m) ? 'تعذر الاتصال بالإنترنت.' : 'تعذر تنفيذ العملية.'; };
+const errTxt = e => { const m = String((e && (e.message || e.details)) || ''); return /no_help/.test(m) ? 'الفيديو غير موجود.' : /bw_help_url|check constraint/i.test(m) ? 'تحقق من الرابط (https) والعنوان.' : /user_not_found/.test(m) ? 'لا يوجد حساب بهذا البريد. اطلب من العميل إنشاء حساب من شاشة الدخول أولًا.' : /osoul_protected/.test(m) ? 'شركة أصول القطع محميّة ولا تُؤرشف.' : /forbidden/.test(m) ? 'هذه الصلاحية للمالك الأعلى فقط.' : /duplicate|23505|unique/i.test(m) ? 'الرمز أو الحساب مستخدم لشركة أخرى.' : /slug/.test(m) ? 'الرمز: أحرف إنجليزية صغيرة وأرقام وشرطة فقط (حرفان على الأقل).' : (e && e.status === 404) ? 'لم يُشغَّل ملف SQL المطلوب بعد (company.sql أو archive.sql).' : /Failed to fetch|NetworkError/i.test(m) ? 'تعذر الاتصال بالإنترنت.' : 'تعذر تنفيذ العملية.'; };
 /* الدخول */
 function viewLogin() {
   dr.hidden = true; $('#nav').hidden = true;
@@ -281,12 +281,12 @@ function head() {
 function draw() {
   $('#tarch').textContent = 'الأرشيف' + (arch().length ? ' ' + N(arch().length) : '');
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === V));
-  if (V === 'plans') return drawPlans(); if (V === 'log') return drawLog();
+  if (V === 'plans') return drawPlans(); if (V === 'log') return drawLog(); if (V === 'help') return drawHelp();
   app.innerHTML = head() + `<div class="grid" id="g">${gridHtml()}</div>`;
   $('#q').oninput = e => { Q = e.target.value; $('#g').innerHTML = gridHtml(); };
   drawer();
 }
-function redrawGrid() { if (V === 'plans') return drawPlans(); $('#g').innerHTML = gridHtml(); drawer(); }
+function redrawGrid() { if (V === 'plans') return drawPlans(); if (V === 'help') return drawHelp(); $('#g').innerHTML = gridHtml(); drawer(); }
 /* اللوحة اليسرى */
 const mk = (attr, txt, on) => `<label class="mk"><input type="checkbox" ${attr}${on ? ' checked' : ''}><i></i><span>${txt}</span></label>`;
 const seg = cur => `<div class="sg"><div class="pill"></div>${Object.entries(PLANS).map(([k, p]) => `<label><input type="radio" name="sg" value="${k}" hidden${cur === k ? ' checked' : ''}>${p.n}</label>`).join('')}</div>`;
@@ -294,6 +294,7 @@ const planTxt = k => { const p = PLANS[k]; if (!p) return 'باقة قديمة: 
 function drawer() {
   if (V === 'log') { dr.hidden = true; dr.classList.remove('on'); return; }
   dr.classList.toggle('on', !!SEL); dr.hidden = false;
+  if (V === 'help') { dr.innerHTML = drHelp(); return; }
   if (V === 'plans') { dr.innerHTML = SEL && PLANS[SEL] ? drPlan(SEL) : `<div class="hint"><span class="lz">اختر باقة</span>اضغط على أي باقة لتعدّل اسمها وحدّ الموظفين والماركات وأقسامها.</div>`; return; }
   if (SEL === 'new') { dr.innerHTML = drNew(); planApply('basic', false); return; }
   const c = SEL && LIST.find(x => x.owner_id === SEL);
@@ -390,8 +391,53 @@ async function savePlan(btn) {
     toast(apply ? 'حُفظت الباقة وطُبّقت على ' + N((r && r.applied) || 0) + ' شركة' : 'حُفظت الباقة'); drawPlans(); }
   catch (e) { fail(errTxt(e)); btn.disabled = false; }
 }
+/* المساعدة: مكتبة الفيديوهات */
+const HCATS = [['start', 'البداية'], ['orders', 'الطلبات'], ['compare', 'المقارنة'], ['settings', 'الإعدادات'], ['other', 'أخرى']];
+const hcat = k => (HCATS.find(x => x[0] === k) || HCATS[4])[1];
+const hhost = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+async function loadHelp() {
+  try { HELP = await rpc('super_help') || []; HERR = ''; }
+  catch (e) { HELP = []; HERR = e.status === 404 ? 'لم يُشغَّل ملف help.sql بعد.' : errTxt(e); }
+}
+function hcard(h) {
+  const sel = SEL === String(h.id), col = h.published ? '#2FB7B0' : '#9A8793';
+  return `<article class="pc${sel ? ' sel' : ''}" style="--tc:${col};min-height:210px" data-a="hpick" data-k="${h.id}" tabindex="0" role="button" aria-pressed="${sel}">`
+    + `<div class="r1"><span>${esc(hcat(h.cat))}</span><span style="color:color-mix(in srgb,${col} 62%,var(--ink));font-weight:700"><i class="dm" style="--tc:${col}"></i>${h.published ? 'منشور' : 'مخفي'}</span></div>`
+    + `<div class="lz pn" style="font-size:25px">${esc(h.title)}</div>`
+    + `<div style="font-size:13.5px;color:var(--ink2);line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(h.descr || '')}</div>`
+    + `<div class="r3"><span dir="ltr">${esc(hhost(h.url))}</span><span>ترتيب ${N(+h.sort || 0)}</span></div></article>`;
+}
+function drawHelp() {
+  app.innerHTML = `<div class="hd"><h1 class="lz">المساعدة</h1><span class="note" style="padding-bottom:6px">فيديوهات تظهر لموظفي الشركات داخل برنامجهم، وتستعملها أنت في الدعم.</span><span class="sp"></span><button class="bt" data-a="hnew" type="button">فيديو جديد</button></div>`
+    + (HERR ? `<p class="err">${esc(HERR)}</p>` : `<div class="grid" id="g">${HELP.length ? HELP.map(hcard).join('') : '<div class="emp">لا فيديوهات بعد. اضغط «فيديو جديد» وألصق رابطه.</div>'}</div>`);
+  drawer();
+}
+function drHelp() {
+  if (!SEL) return `<div class="hint"><span class="lz">اختر فيديو</span>أو أضف فيديو جديدًا. الروابط المقبولة: يوتيوب أو فيميو أو درايف أو ملف mp4 مباشر.</div>`;
+  const h = SEL === 'new' ? { title: '', descr: '', url: '', cat: 'start', sort: HELP.length + 1, published: true } : HELP.find(x => String(x.id) === SEL);
+  if (!h) return '';
+  const fl = (id, l, v, x = '') => `<div class="fl"><label for="${id}">${l}</label><input id="${id}" type="text" value="${esc(v)}" autocomplete="off" ${x}></div>`;
+  return `<div class="dh"><h2 class="lz">${SEL === 'new' ? 'فيديو جديد' : 'تعديل الفيديو'}</h2><button class="lk mu" data-a="close" type="button">${SEL === 'new' ? 'إلغاء' : 'إغلاق'}</button></div>`
+    + fl('h-title', 'عنوان الفيديو', h.title, 'maxlength="120"') + fl('h-url', 'رابط الفيديو', h.url, 'dir="ltr" inputmode="url" placeholder="https://"') + fl('h-descr', 'وصف قصير', h.descr || '', 'maxlength="300"')
+    + `<div><div class="lbl">القسم</div><div class="sg2" style="flex-wrap:wrap">${HCATS.map(([k, t]) => `<label><input type="radio" name="hc" value="${k}" hidden${h.cat === k ? ' checked' : ''}>${t}</label>`).join('')}</div></div>`
+    + fl('h-sort', 'الترتيب (الأصغر أولًا)', String(h.sort), 'inputmode="numeric" dir="ltr"')
+    + `<div>${mk('id="h-pub"', 'منشور لموظفي الشركات', h.published !== false)}</div>`
+    + (SEL !== 'new' ? `<a class="bo" href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">افتح الفيديو</a>` : '')
+    + `<p class="err" id="er" hidden></p><div class="spc"></div>`
+    + (SEL !== 'new' ? `<button class="lk bad" data-a="hdel" data-k="${h.id}" type="button" style="align-self:flex-start">احذف هذا الفيديو</button>` : '')
+    + `<button class="bt" data-a="hsave" type="button">حفظ</button>`;
+}
+async function saveHelp(btn) {
+  const v = id => (($(id) || {}).value || '').trim(), title = v('#h-title'), url = v('#h-url');
+  if (title.length < 2) return fail('اكتب عنوانًا للفيديو.');
+  if (!/^https:\/\/[^\s]+\.[^\s]+/i.test(url)) return fail('الرابط يجب أن يبدأ بـ https://');
+  const sort = parseInt(String(v('#h-sort')).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10) || 0, cat = (document.querySelector('input[name=hc]:checked') || {}).value || 'other';
+  btn.disabled = true;
+  try { await rpc('super_help_save', { p_id: SEL === 'new' ? null : +SEL, p_title: title, p_descr: v('#h-descr'), p_url: url, p_cat: cat, p_sort: sort, p_published: !!($('#h-pub') || {}).checked }); toast('حُفظ الفيديو'); SEL = null; await loadHelp(); drawHelp(); }
+  catch (e) { fail(errTxt(e)); btn.disabled = false; }
+}
 /* السجل */
-const ACT = { create: ['إنشاء', '#3FB27F', 'أُنشئت الشركة'], edit: ['تعديل', '#5B9BFF', 'عُدّلت بيانات الشركة'], plan: ['تغيير باقة', '#8E6BD1', 'غُيّرت باقة الشركة'], suspend: ['تعليق', '#E5604F', 'عُلّقت الشركة'], activate: ['تفعيل', '#2FB7B0', 'أُعيد تفعيل الشركة'], expiry: ['المدة', '#E0A526', 'غُيّرت مدة الاشتراك'], archive: ['أرشفة', '#9A8793', 'نُقلت إلى الأرشيف'], restore: ['استعادة', '#D9759B', 'استُعيدت من الأرشيف'], plan_edit: ['تعديل باقة', '#E2663F', 'عُدّلت الباقة'] };
+const ACT = { create: ['إنشاء', '#3FB27F', 'أُنشئت الشركة'], edit: ['تعديل', '#5B9BFF', 'عُدّلت بيانات الشركة'], plan: ['تغيير باقة', '#8E6BD1', 'غُيّرت باقة الشركة'], suspend: ['تعليق', '#E5604F', 'عُلّقت الشركة'], activate: ['تفعيل', '#2FB7B0', 'أُعيد تفعيل الشركة'], expiry: ['المدة', '#E0A526', 'غُيّرت مدة الاشتراك'], archive: ['أرشفة', '#9A8793', 'نُقلت إلى الأرشيف'], restore: ['استعادة', '#D9759B', 'استُعيدت من الأرشيف'], plan_edit: ['تعديل باقة', '#E2663F', 'عُدّلت الباقة'], help_add: ['فيديو جديد', '#C9A227', 'أُضيف فيديو مساعدة'], help_edit: ['تعديل فيديو', '#4F8F6B', 'عُدّل فيديو مساعدة'], help_del: ['حذف فيديو', '#B04A6B', 'حُذف فيديو مساعدة'] };
 const STN = { active: 'فعّالة', trial: 'تجريبية', suspended: 'موقوفة' };
 const featN = k => k === 'portal' ? 'بوابة العملاء' : ((FEATS.find(x => x[0] === k) || [])[1] || k);
 const dv = v => v ? fmt(v) : 'بلا نهاية';
@@ -420,7 +466,7 @@ function logRows() {
   let day = '', h = '';
   L.forEach(a => { const dl = ldate(a.at); if (dl !== day) { day = dl; h += `<h3 class="lz ldy">${esc(dl)}</h3>`; }
     const m = ACT[a.action] || [a.action, '#9A8793', a.action], ln = logLines(a);
-    h += `<div class="lr" style="--tc:${m[1]}"><span class="lt">${m[0]}</span><div class="lm"><b class="lz">${a.action === 'plan_edit' ? 'باقة ' : ''}${esc(a.company_name || '؟')}</b><span>${m[2]}</span>${ln.length ? `<div class="ld">${ln.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : ''}</div><time>${esc(ltime(a.at))}</time></div>`; });
+    h += `<div class="lr" style="--tc:${m[1]}"><span class="lt">${m[0]}</span><div class="lm"><b class="lz">${a.action === 'plan_edit' ? 'باقة ' : /^help_/.test(a.action) ? '' : ''}${esc(a.company_name || '؟')}</b><span>${m[2]}</span>${ln.length ? `<div class="ld">${ln.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : ''}</div><time>${esc(ltime(a.at))}</time></div>`; });
   return h;
 }
 function drawLog() {
@@ -463,7 +509,11 @@ async function doClick(a) {
   if (k === 'pick') { SEL = a.dataset.o; redrawGrid(); }
   else if (k === 'new') { SEL = 'new'; redrawGrid(); }
   else if (k === 'close') { SEL = null; redrawGrid(); }
-  else if (k === 'view') { V = a.dataset.v; F = ''; Q = ''; SEL = null; if (V === 'log') { app.innerHTML = '<div class="skg"><div class="sk"></div></div>'; dr.hidden = true; await loadLog(); if (V !== 'log') return; } draw(); }
+  else if (k === 'view') { V = a.dataset.v; F = ''; Q = ''; SEL = null; if (V === 'log') { app.innerHTML = '<div class="skg"><div class="sk"></div></div>'; dr.hidden = true; await loadLog(); if (V !== 'log') return; } else if (V === 'help') { app.innerHTML = '<div class="skg"><div class="sk"></div></div>'; await loadHelp(); if (V !== 'help') return; } draw(); }
+  else if (k === 'hnew') { SEL = 'new'; drawHelp(); }
+  else if (k === 'hpick') { SEL = a.dataset.k; drawHelp(); }
+  else if (k === 'hsave') await saveHelp(a);
+  else if (k === 'hdel') { const h = HELP.find(x => String(x.id) === a.dataset.k); if (h && await ask('حذف الفيديو', 'سيُحذف «' + h.title + '» من مكتبة المساعدة نهائيًا. متابعة؟', 'حذف', true)) { try { await rpc('super_help_del', { p_id: h.id }); toast('حُذف الفيديو'); SEL = null; await loadHelp(); drawHelp(); } catch (e) { toast(errTxt(e)); } } }
   else if (k === 'ppick') { SEL = a.dataset.k; drawPlans(); }
   else if (k === 'psave') await savePlan(a);
   else if (k === 'step') { const o = $('#p-' + a.dataset.t), lim = a.dataset.t === 'staff' ? [0, 500] : [1, 6], v = Math.min(lim[1], Math.max(lim[0], +o.dataset.v + +a.dataset.d)); o.dataset.v = v; o.textContent = a.dataset.t === 'staff' ? stLbl(v) : brLbl(v); }
@@ -481,7 +531,7 @@ async function doClick(a) {
   else if (k === 'exp') { const e = $('#e-ex'), n = +a.dataset.d; if (!n) e.value = ''; else { const cur = e.value ? new Date(e.value).getTime() : 0, base = Math.max(Date.now(), cur); e.value = new Date(base + n * 864e5).toISOString().slice(0, 10); } }
 }
 document.addEventListener('click', ev => { const a = ev.target.closest('[data-a]'); if (!a) return; if (a.dataset.a === 'pick' && ev.target.closest('button,a,input,label')) return; doClick(a); });
-document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('.co[data-a=pick],.pc[data-a=ppick]')) { ev.preventDefault(); doClick(ev.target); } });
+document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('.co[data-a=pick],.pc[data-a=ppick],.pc[data-a=hpick]')) { ev.preventDefault(); doClick(ev.target); } });
 /* المقدمة: مرة واحدة لكل جلسة، وتُغلق بالضغط */
 (() => { const el = $('#intro'); if (!el) return; let seen = false; try { seen = sessionStorage.getItem('bw.intro') === '1'; sessionStorage.setItem('bw.intro', '1'); } catch (e) { }
   const end = () => { if (el.classList.contains('out')) return; el.classList.add('out'); setTimeout(() => el.remove(), 600); };
