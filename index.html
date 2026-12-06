@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#4A1D3F">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="admin.webmanifest">
 <link rel="apple-touch-icon" href="bw-apple-touch.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بوصلة"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>بوصلة · إدارة الشركات</title>
+<title>بوصلة · إدارة الشركات · v1.1</title>
 <link rel="icon" type="image/png" sizes="192x192" href="bw-icon-192.png">
 <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%23FBE9E1'/%3E%3Crect x='44' y='46' width='118' height='30' rx='15' fill='%234A1D3F'/%3E%3Crect x='70' y='124' width='92' height='30' rx='15' fill='%234A1D3F'/%3E%3Crect x='98' y='85' width='64' height='30' rx='15' fill='%23E2663F'/%3E%3Cpath d='M139 87Q142.2 96.8 152 100Q142.2 103.2 139 113Q135.8 103.2 126 100Q135.8 96.8 139 87Z' fill='%23FBE9E1'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
@@ -194,12 +194,13 @@ dialog .stt{display:flex;gap:24px;border-top:2px dotted var(--line);border-botto
 @media (max-width:999px){#dr:not(.on){display:none}#dr.on{position:fixed;inset:64px 0 0 0;width:auto;height:auto;z-index:30}.top .in{padding:0 14px;gap:12px}#app{padding:16px 14px 40px}.hd h1{font-size:36px}}
 @media (max-width:620px){.sp{display:none}.tabs{flex:1}.tabs button{padding:8px 11px;font-size:14px}.tl{font-size:12.5px}.grid,.skg{grid-template-columns:1fr}.brand .nm{display:none}.hd .q{width:100%}}
 [hidden]{display:none!important}
-#dm{white-space:pre-line}</style>
+#dm{white-space:pre-line}.bl{unicode-bidi:isolate;text-align:start}.bl bdi{unicode-bidi:isolate}
+</style>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><svg viewBox="0 0 200 200"><rect class="sq" width="200" height="200" rx="44" style="fill:var(--mk-bg)"/><rect class="b1" x="44" y="46" width="118" height="30" rx="15" style="fill:var(--mk-bar)"/><rect class="b3" x="70" y="124" width="92" height="30" rx="15" style="fill:var(--mk-bar)"/><rect class="b2" x="98" y="85" width="64" height="30" rx="15" style="fill:var(--mk-mid)"/><path class="st" d="M139 87Q142.2 96.8 152 100Q142.2 103.2 139 113Q135.8 103.2 126 100Q135.8 96.8 139 87Z" style="fill:var(--mk-st)"/></svg><div class="w">ب<span class="o">و</span>صلة</div><div class="t">إدارة الشركات</div></div>
 <header class="top"><div class="in">
-  <div class="brand"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="44" style="fill:var(--mk-bg)"/><rect x="44" y="46" width="118" height="30" rx="15" style="fill:var(--mk-bar)"/><rect x="70" y="124" width="92" height="30" rx="15" style="fill:var(--mk-bar)"/><rect x="98" y="85" width="64" height="30" rx="15" style="fill:var(--mk-mid)"/><path d="M139 87Q142.2 96.8 152 100Q142.2 103.2 139 113Q135.8 103.2 126 100Q135.8 96.8 139 87Z" style="fill:var(--mk-st)"/></svg><div class="nm">ب<span class="o">و</span>صلة</div></div>
+  <div class="brand"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="44" style="fill:var(--mk-bg)"/><rect x="44" y="46" width="118" height="30" rx="15" style="fill:var(--mk-bar)"/><rect x="70" y="124" width="92" height="30" rx="15" style="fill:var(--mk-bar)"/><rect x="98" y="85" width="64" height="30" rx="15" style="fill:var(--mk-mid)"/><path d="M139 87Q142.2 96.8 152 100Q142.2 103.2 139 113Q135.8 103.2 126 100Q135.8 96.8 139 87Z" style="fill:var(--mk-st)"/></svg><div class="nm">ب<span class="o">و</span>صلة</div><small style="margin-inline-start:8px;font-size:11px;opacity:.6;align-self:flex-end" dir="ltr">v1.1</small></div>
   <nav class="tabs" id="nav" hidden><button type="button" data-a="view" data-v="list">الشركات</button><button type="button" data-a="view" data-v="plans">الباقات</button><button type="button" data-a="view" data-v="help">المساعدة</button><button type="button" data-a="view" data-v="log">السجل</button><button type="button" data-a="view" data-v="arch" id="tarch">الأرشيف</button></nav>
   <span class="sp"></span>
   <button class="tl" id="th" type="button" title="تبديل المظهر">المظهر</button>
@@ -636,6 +637,9 @@ function logLines(a) {
   if (a.action === 'plan_edit' && d.applied) L.push('طُبّق على ' + N(d.applied) + ' شركة');
   return L;
 }
+/* سطر تفصيل في السجل: كل قيمة معزولة اتجاهيًا حتى لا تنقلب النقطتان والأسهم والأرقام والبريد */
+const blLine = x => { const t = String(x), i = t.indexOf(': '), k = i > 0 ? t.slice(0, i + 1) : '', v = i > 0 ? t.slice(i + 2) : t;
+  return `<div dir="rtl" class="bl">${k ? `<span>${esc(k)}</span> ` : ''}${v.split(' ← ').map(p => `<bdi>${esc(p)}</bdi>`).join(' ← ')}</div>`; };
 const ldate = t => { const x = new Date(t), n = new Date(), y = new Date(n.getTime() - 864e5); return x.toDateString() === n.toDateString() ? 'اليوم' : x.toDateString() === y.toDateString() ? 'أمس' : fmt(t); };
 const ltime = t => new Date(t).toLocaleTimeString('ar-EG-u-nu-arab', { hour: 'numeric', minute: '2-digit' });
 function logRows() {
@@ -645,7 +649,7 @@ function logRows() {
   let day = '', h = '';
   L.forEach(a => { const dl = ldate(a.at); if (dl !== day) { day = dl; h += `<h3 class="lz ldy">${esc(dl)}</h3>`; }
     const m = ACT[a.action] || [a.action, '#9A8793', a.action], ln = logLines(a);
-    h += `<div class="lr" style="--tc:${m[1]}"><span class="lt">${m[0]}</span><div class="lm"><b class="lz">${a.action === 'plan_edit' ? 'باقة ' : /^help_/.test(a.action) ? '' : ''}${esc(a.company_name || '؟')}</b><span>${m[2]}</span>${ln.length ? `<div class="ld">${ln.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : ''}</div><time>${esc(ltime(a.at))}</time></div>`; });
+    h += `<div class="lr" style="--tc:${m[1]}"><span class="lt">${m[0]}</span><div class="lm"><b class="lz">${a.action === 'plan_edit' ? 'باقة ' : /^help_/.test(a.action) ? '' : ''}${esc(a.company_name || '؟')}</b><span>${m[2]}</span>${ln.length ? `<div class="ld">${ln.map(blLine).join('')}</div>` : ''}</div><time dir="rtl"><bdi>${esc(ltime(a.at))}</bdi></time></div>`; });
   return h;
 }
 function drawLog() {
@@ -682,7 +686,7 @@ async function createCo(btn) {
   const pw = v('#e-pw'); if (pw.length < 8) return fail('كلمة المرور المؤقتة 8 أحرف على الأقل.');
   btn.disabled = true;
   try { let made = false; try { const u = await raw('/functions/v1/admin-users', { method: 'POST', body: JSON.stringify({ action: 'create_owner', email, name, password: pw }) }, await fresh()); made = !!(u && u.id); } catch (e) { if (/404|not found/i.test(String(e.status || e.message))) { fail('دالة admin-users لم تُحدَّث في Supabase بعد.'); btn.disabled = false; return; } throw e; }
-    const oid = await rpc('super_make_client', { p_email: email, p_slug: slug, p_name: name, p_public_name: (IDD && IDD.name) || name, p_brands: g.brands, p_features: features, p_status: dur === 'trial' ? 'trial' : 'active', p_expires: exp, p_plan: plan }); if (IDD && oid) { try { await rpc('super_company_identity', { p_owner: oid, p_public_name: IDD.name, p_logo: IDD.logo || null, p_accent: IDD.a, p_accent_light: IDD.al, p_accent_fill: IDD.af }); } catch (e) { toast('أُنشئت الشركة لكن تعذر حفظ الهوية، أعد المحاولة من تعديلها.'); } } IDD = null; NEWF = null; toast('أُنشئت الشركة'); SEL = null; await load(); wOpen({ u: link(slug), em: email, pw: made ? pw : '', owner: oid, existed: !made }); const c = LIST.find(x => x.slug === slug); if (c) { SEL = c.owner_id; redrawGrid(); } }
+    const oid = await rpc('super_make_client', { p_email: email, p_slug: slug, p_name: name, p_public_name: (IDD && IDD.name) || name, p_brands: g.brands, p_features: features, p_status: dur === 'trial' ? 'trial' : 'active', p_expires: exp, p_plan: plan }); if (IDD && oid) { try { await rpc('super_company_identity', { p_owner: oid, p_public_name: IDD.name, p_logo: IDD.logo || null, p_accent: IDD.a, p_accent_light: IDD.al, p_accent_fill: IDD.af }); } catch (e) { toast('أُنشئت الشركة لكن تعذر حفظ الهوية، أعد المحاولة من تعديلها.'); } } IDD = null; NEWF = null; toast('أُنشئت الشركة'); SEL = null; await load(); let sent = false; if (oid && made) { try { await raw('/functions/v1/bw-owner', { method: 'POST', body: JSON.stringify({ action: 'invite', id: oid }) }, await fresh()); sent = true; } catch (e) { toast(mailErr(e)); } } wOpen({ u: link(slug), em: email, pw: (made && !sent) ? pw : '', owner: oid, existed: !made, sent }); const c = LIST.find(x => x.slug === slug); if (c) { SEL = c.owner_id; redrawGrid(); } }
   catch (e) { fail(errTxt(e)); btn.disabled = false; }
 }
 
@@ -696,11 +700,17 @@ async function devOpen(owner) {
   catch (e) { d.innerHTML = '<h3>أجهزة الحسابات</h3><p class="err">' + esc(/404|PGRST/.test(String(e.status || e.message)) ? 'لم يُشغَّل ملف devices.sql بعد.' : errTxt(e)) + '</p><div class="row"><button class="lk mu" data-a="devclose" type="button">إغلاق</button></div>'; }
 }
 /* رسالة الترحيب: تُبنى ببيانات الشركة وتبقى متاحة للنسخ في أي وقت */
+/* نسخ إلى الحافظة: الطريقة الحديثة ثم بديل يعمل داخل النوافذ على الجوال */
+async function copyTxt(t) {
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); return true; } } catch (e) { }
+  try { const host = document.querySelector('dialog[open]') || document.body, ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0'; host.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, t.length); const ok = document.execCommand('copy'); ta.remove(); return !!ok; } catch (e) { return false; }
+}
+const mailErr = e => /mail_not_configured/.test(String((e && (e.message || e.status)) || e)) ? 'بريد بوصلة غير مُفعَّل بعد، استخدم بيانات الدخول في الرسالة.' : /404|not found/i.test(String((e && (e.status || e.message)) || e)) ? 'دالة bw-owner غير محدّثة في Supabase.' : 'تعذر إرسال رسالة التفعيل: ' + errTxt(e);
 let WM = null;
 const welcomeMsg = (w, html) => { const h = t => html ? '<mark>' + esc(t) + '</mark>' : t, e = t => html ? esc(t) : t;
-  const pwl = w.pw ? h(w.pw) : (w.existed ? h('كلمة مرور حسابكم الحالية') : h('اضغط «كلمة مرور جديدة» لتظهر هنا'));
-  return [e('السلام عليكم ورحمة الله وبركاته'), '', e('أهلًا بكم في «بوصلة»، يسعدنا انضمامكم إلينا، وقد جُهّز حسابكم وهو جاهز للاستخدام.'), '', e('بيانات الدخول:'), e('الرابط: ') + h(w.u), e('البريد الإلكتروني: ') + h(w.em || '…'), e('كلمة المرور' + (w.pw ? ' المؤقتة' : '') + ': ') + pwl, '', e('خطوات البدء:'), e('١. افتحوا الرابط واكتبوا البريد وكلمة المرور.'), w.pw ? e('٢. سيُطلب منكم اختيار كلمة مرور جديدة خاصة بكم عند أول دخول.') : e('٢. يمكنكم تغيير كلمة المرور من «نسيت كلمة المرور» عند الحاجة.'), e('٣. يُنصح بحفظ الرابط في الشاشة الرئيسية للجوال ليسهل فتحه.'), '', e('ملاحظة: يعمل الحساب من جهاز واحد، فاعتمدوا الجهاز الذي ستستخدمونه باستمرار. وإن احتجتم إلى تغيير الجهاز فتواصلوا معنا ونفكّ الربط لكم.'), '', e('نحن معكم في أي وقت: إن واجهتكم أي صعوبة، أو أردتم إضافة موظفين، أو لديكم أي استفسار، فراسلونا على bawsala.support@gmail.com وسنسعد بخدمتكم.'), '', e('مع خالص التحية،'), e('فريق بوصلة')].join('\n'); };
-function wDraw() { const d = $('#wdlg'); d.innerHTML = `<h3>رسالة الترحيب</h3><p class="note">الرسالة جاهزة بالبيانات. انسخها وأرسلها للعميل.${WM.pw ? '' : WM.existed ? '' : ' كلمة المرور لا تُحفظ، فاضغط «كلمة مرور جديدة» لتظهر في الرسالة.'}</p><div class="wm">${welcomeMsg(WM, true)}</div><div class="row"><button class="bt" data-a="wcopy" type="button">نسخ الرسالة</button>${WM.owner ? '<button class="bo" data-a="wnew" type="button">كلمة مرور جديدة</button>' : ''}<button class="lk mu" data-a="wclose" type="button">إغلاق</button></div>`; if (!d.open) d.showModal(); }
+  const pwl = w.sent ? h('تختارونها بأنفسكم من زر التفعيل في رسالة البريد') : w.pw ? h(w.pw) : (w.existed ? h('كلمة مرور حسابكم الحالية') : h('اضغط «كلمة مرور جديدة» لتظهر هنا'));
+  return [e('السلام عليكم ورحمة الله وبركاته'), '', e('أهلًا بكم في «بوصلة»، يسعدنا انضمامكم إلينا، وقد جُهّز حسابكم وهو جاهز للاستخدام.'), '', e('بيانات الدخول:'), e('الرابط: ') + h(w.u), e('البريد الإلكتروني: ') + h(w.em || '…'), e('كلمة المرور' + (w.pw ? ' المؤقتة' : '') + ': ') + pwl, '', e('خطوات البدء:'), w.sent ? e('١. اضغطوا زر «فعّلوا حسابكم» في رسالة البريد واختاروا كلمة مرور خاصة بكم.') : e('١. افتحوا الرابط واكتبوا البريد وكلمة المرور.'), w.sent ? e('٢. ثم افتحوا الرابط وسجّلوا الدخول بالبريد وكلمة المرور التي اخترتموها.') : w.pw ? e('٢. سيُطلب منكم اختيار كلمة مرور جديدة خاصة بكم عند أول دخول.') : e('٢. يمكنكم تغيير كلمة المرور من «نسيت كلمة المرور» عند الحاجة.'), e('٣. يُنصح بحفظ الرابط في الشاشة الرئيسية للجوال ليسهل فتحه.'), '', e('ملاحظة: يعمل الحساب من جهاز واحد، فاعتمدوا الجهاز الذي ستستخدمونه باستمرار. وإن احتجتم إلى تغيير الجهاز فتواصلوا معنا ونفكّ الربط لكم.'), '', e('نحن معكم في أي وقت: إن واجهتكم أي صعوبة، أو أردتم إضافة موظفين، أو لديكم أي استفسار، فراسلونا على bawsala.support@gmail.com وسنسعد بخدمتكم.'), '', e('مع خالص التحية،'), e('فريق بوصلة')].join('\n'); };
+function wDraw() { const d = $('#wdlg'); d.innerHTML = `<h3>رسالة الترحيب</h3>${WM.sent ? `<p class="note">✉️ أُرسلت رسالة الترحيب وزر التفعيل إلى <b dir="ltr">${esc(WM.em || '')}</b>. لم تُرسل أي كلمة مرور، والمدير يختارها بنفسه. هذه نسخة من الترحيب لتبعثها بوسيلة أخرى إن شئت.</p>` : `<p class="note">الرسالة جاهزة بالبيانات. انسخها وأرسلها للعميل.${WM.pw ? '' : WM.existed ? '' : ' كلمة المرور لا تُحفظ، فاضغط «كلمة مرور جديدة» لتظهر في الرسالة.'}</p>`}<div class="wm">${welcomeMsg(WM, true)}</div><div class="row"><button class="bt" data-a="wcopy" type="button">نسخ الرسالة</button>${WM.owner ? `<button class="bo" data-a="winv" type="button">${WM.sent ? 'إعادة إرسال التفعيل بالبريد' : 'إرسال التفعيل بالبريد'}</button><button class="bo" data-a="wnew" type="button">كلمة مرور جديدة</button>` : ''}<button class="lk mu" data-a="wclose" type="button">إغلاق</button></div>`; if (!d.open) d.showModal(); }
 async function wOpen(w) { WM = w; wDraw(); if (!w.em && w.owner) { try { const r = await raw('/functions/v1/bw-owner', { method: 'POST', body: JSON.stringify({ action: 'info', id: w.owner }) }, await fresh()); WM.em = r && r.email || ''; wDraw(); } catch (e) { toast(/404|not found/i.test(String(e.status || e.message)) ? 'دالة bw-owner غير منشورة.' : errTxt(e)); } } }
 async function doClick(a) {
   const k = a.dataset.a;
@@ -711,8 +721,9 @@ async function doClick(a) {
   else if (k === 'genpw') { const e = $('#e-pw'); if (e) e.value = genPw(); }
   else if (k === 'wel') { const co = LIST.find(x => x.owner_id === a.dataset.o); if (co) await wOpen({ u: link(co.slug), em: '', pw: '', owner: co.owner_id, existed: true }); }
   else if (k === 'wclose') $('#wdlg').close();
-  else if (k === 'wcopy') { try { await navigator.clipboard.writeText(welcomeMsg(WM, false)); toast('نُسخت الرسالة'); } catch (e) { toast('تعذر النسخ، حدّد النص وانسخه يدويًا.'); } }
-  else if (k === 'wnew') { if (await ask('كلمة مرور جديدة', 'ستُولَّد كلمة مرور مؤقتة جديدة، وتبطل كلمة المدير الحالية، ويُطلب منه تغييرها عند الدخول. متابعة؟', 'توليد')) { const pw = genPw(); try { const r = await raw('/functions/v1/bw-owner', { method: 'POST', body: JSON.stringify({ action: 'reset', id: WM.owner, password: pw }) }, await fresh()); WM.pw = pw; WM.existed = false; WM.em = (r && r.email) || WM.em; wDraw(); } catch (e) { toast(errTxt(e)); } } }
+  else if (k === 'wcopy') { if (await copyTxt(welcomeMsg(WM, false))) toast('نُسخت الرسالة'); else { const m = document.querySelector('#wdlg .wm'); if (m) { const r = document.createRange(); r.selectNodeContents(m); const g = getSelection(); g.removeAllRanges(); g.addRange(r); } toast('حُدِّد النص، اضغط عليه مطولًا واختر نسخ.'); } }
+  else if (k === 'winv') { a.disabled = true; try { const r = await raw('/functions/v1/bw-owner', { method: 'POST', body: JSON.stringify({ action: 'invite', id: WM.owner }) }, await fresh()); WM.sent = true; WM.pw = ''; WM.existed = false; WM.em = (r && r.email) || WM.em; wDraw(); toast('أُرسلت رسالة التفعيل بالبريد'); } catch (e) { toast(mailErr(e)); a.disabled = false; } }
+  else if (k === 'wnew') { if (await ask('كلمة مرور جديدة', 'ستُولَّد كلمة مرور مؤقتة جديدة، وتبطل كلمة المدير الحالية، ويُطلب منه تغييرها عند الدخول. متابعة؟', 'توليد')) { const pw = genPw(); try { const r = await raw('/functions/v1/bw-owner', { method: 'POST', body: JSON.stringify({ action: 'reset', id: WM.owner, password: pw }) }, await fresh()); WM.pw = pw; WM.sent = false; WM.existed = false; WM.em = (r && r.email) || WM.em; wDraw(); } catch (e) { toast(errTxt(e)); } } }
   else if (k === 'newpw') { const co = LIST.find(x => x.owner_id === a.dataset.o); if (co && await ask('كلمة مرور جديدة', 'ستُولَّد كلمة مرور مؤقتة جديدة لمدير «' + (co.public_name || co.name) + '»، وتبطل كلمته الحالية، ويُطلب منه تغييرها عند الدخول. متابعة؟', 'توليد')) { const pw = genPw(); try { const r = await raw('/functions/v1/bw-owner', { method: 'POST', body: JSON.stringify({ action: 'reset', id: co.owner_id, password: pw }) }, await fresh()); const u = link(co.slug), tx = 'الرابط: ' + u + '\nالبريد: ' + (r && r.email || '') + '\nكلمة المرور المؤقتة: ' + pw; ask('بيانات الدخول الجديدة', tx + '\nسيُطلب منه تغييرها عند الدخول.', 'نسخ البيانات').then(async y => { if (y) { try { await navigator.clipboard.writeText(tx); toast('نُسخت البيانات'); } catch (e) { } } }); } catch (e) { toast(/404|not found/i.test(String(e.status || e.message)) ? 'دالة bw-owner غير منشورة.' : errTxt(e)); } } }
   else if (k === 'devs') await devOpen(a.dataset.o);
   else if (k === 'devclose') $('#vdlg').close();
@@ -739,7 +750,7 @@ async function doClick(a) {
   else if (k === 'act') await quick(a.dataset.o, { p_status: 'active' }, 'أُعيد تفعيل الشركة');
   else if (k === 'conv') await quick(a.dataset.o, { p_status: 'active' }, 'تحوّلت إلى اشتراك فعّال');
   else if (k === 'arch') { const c = LIST.find(x => x.owner_id === a.dataset.o); if (!c || isOsoul(c)) return toast('شركة أصول القطع محميّة ولا تُؤرشف.'); const why = await askArchive(c); if (why === null) return; try { await rpc('super_company_archive', { p_owner: c.owner_id, p_archive: true, p_reason: why }); toast('نُقلت الشركة إلى الأرشيف'); SEL = null; await load(); } catch (e) { toast(errTxt(e)); } }
-  else if (k === 'rest') { try { await rpc('super_company_archive', { p_owner: a.dataset.o, p_archive: false, p_reason: null }); toast('استُعيدت الشركة موقوفة'); SEL = null; V = 'list'; await load(); } catch (e) { toast(errTxt(e)); } }
+  else if (k === 'rest') { try { await rpc('super_company_archive', { p_owner: a.dataset.o, p_archive: false, p_reason: null }); toast('استُعيدت الشركة موقوفة'); const ro = a.dataset.o; SEL = null; V = 'list'; await load(); const rc = LIST.find(x => x.owner_id === ro); if (rc) await wOpen({ u: link(rc.slug), em: '', pw: '', owner: rc.owner_id, existed: true }); } catch (e) { toast(errTxt(e)); } }
   else if (k === 'exp') { const e = $('#e-ex'), n = +a.dataset.d; if (!n) exSet(''); else { const cur = e.value ? new Date(e.value + 'T12:00:00').getTime() : 0, base = Math.max(Date.now(), cur); exSet(new Date(base + n * 864e5).toISOString().slice(0, 10)); } }
   else if (k === 'dp') dpOpen(a);
   else if (k === 'cpick') cpOpen(a);
