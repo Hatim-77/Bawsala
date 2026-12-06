@@ -142,6 +142,7 @@ html[data-theme="dark"] .sm{background:var(--panel2);color:var(--ink)}
 .rw2{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .cpk{display:flex;gap:14px;flex-wrap:wrap}.cpk .cl{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--ink2);font-weight:700}
 .cw{width:54px;height:40px;border:2px solid var(--line);border-radius:12px 12px 12px 3px;cursor:pointer;padding:0;box-shadow:3px 3px 0 var(--sh)}
+.drp{margin-top:8px;display:flex;flex-direction:column;gap:6px}.drp canvas{max-width:100%;max-height:120px;align-self:flex-start;border:1.5px dashed var(--line);border-radius:8px;cursor:crosshair;background:repeating-conic-gradient(#e9e9ee 0 25%,#fff 0 50%) 0 0/14px 14px}
 .pgs{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px}
 .pgs figure{margin:0;flex:none;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.pgs canvas{height:150px;width:auto;border:1.5px solid var(--line);border-radius:8px;cursor:crosshair;background:#fff}
 .pkb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin-top:2px}.pkb i{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line);display:inline-block}
@@ -453,10 +454,13 @@ function idDerive(dataUrl) {
   return new Promise(ok => { const im = new Image(); im.onerror = () => ok(null); im.onload = () => {
     const c = document.createElement('canvas'), w = c.width = Math.min(120, im.width || 1), h = c.height = Math.max(1, Math.round(w * (im.height || 1) / (im.width || 1))); const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
     let d; try { d = x.getImageData(0, 0, w, h).data; } catch (e) { return ok(null); }
-    const pass = (smin, lmin, lmax, wt) => { const B = {}; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 140) continue; const [hh, s, l] = rgb2hsl(d[i], d[i + 1], d[i + 2]); if (s < smin || l < lmin || l > lmax) continue; const k = Math.round(hh * 24) % 24, q = wt(s, l); const b = B[k] || (B[k] = { n: 0, r: 0, g: 0, b: 0 }); b.n += q; b.r += d[i] * q; b.g += d[i + 1] * q; b.b += d[i + 2] * q; } return Object.values(B).sort((p, q) => q.n - p.n)[0]; };
-    const top = pass(.35, .3, .86, (s, l) => s * (1.2 - Math.abs(l - .6))) || pass(.28, .14, .9, s => s); if (!top) return ok(null);
-    const [H, S0] = rgb2hsl(top.r / top.n, top.g / top.n, top.b / top.n), S = Math.max(.5, Math.min(.9, S0));
-    ok({ a: hsl2hex(H, S, .64), al: hsl2hex(H, S, .46), af: hsl2hex(H, S, .5) }); }; im.src = dataUrl; });
+    /* ألوان الشعار البارزة (حتى ثلاثة بألوان متباعدة) ثم يُوزَّع كل لون على دوره بدرجة تناسب الوضع */
+    const pass = (smin, lmin, lmax, wt) => { const B = {}; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 140) continue; const [hh, s, l] = rgb2hsl(d[i], d[i + 1], d[i + 2]); if (s < smin || l < lmin || l > lmax) continue; const k = Math.round(hh * 24) % 24, q = wt(s, l); const b = B[k] || (B[k] = { n: 0, r: 0, g: 0, b: 0 }); b.n += q; b.r += d[i] * q; b.g += d[i + 1] * q; b.b += d[i + 2] * q; } return Object.values(B).sort((p, q) => q.n - p.n).map(b => rgb2hsl(b.r / b.n, b.g / b.n, b.b / b.n)); };
+    let L = pass(.35, .3, .86, (s, l) => s * (1.2 - Math.abs(l - .6))); if (!L.length) L = pass(.28, .14, .9, s => s); if (!L.length) return ok(null);
+    const far = (u, v) => { const t = Math.abs(u - v) % 1; return Math.min(t, 1 - t) >= .08; }, P = [];
+    for (const c of L) if (P.every(q => far(q[0], c[0])) && P.length < 3) P.push(c);
+    const sat = c => Math.max(.5, Math.min(.9, c[1])), top = P[0], dk = P[1] || top, lt = P[2] || P[1] || top;
+    ok({ af: hsl2hex(top[0], sat(top), .5), a: hsl2hex(dk[0], sat(dk), .64), al: hsl2hex(lt[0], sat(lt), .42) }); }; im.src = dataUrl; });
 }
 function idLogoFit(file) {
   return new Promise((ok, no) => { const fr = new FileReader(); fr.onerror = () => no(new Error('read')); fr.onload = () => { const im = new Image(); im.onerror = () => no(new Error('img')); im.onload = () => {
@@ -469,7 +473,7 @@ async function idOpen(owner) {
   const d = $('#idlg'); if (owner === 'new') newSnap();
   if (owner === 'new') { ID = Object.assign(idDefault(), IDD || {}, { owner: 'new' }); if (!ID.name) ID.name = (($('#e-name') || {}).value || '').trim(); ID.en = (($('#e-name-en') || {}).value || '').trim(); }
   else { try { const r = await rpc('super_company_identity_get', { p_owner: owner }); ID = { owner, en: r.public_name_en || '', name: r.public_name || '', logo: r.logo || '', a: r.accent, al: r.accent_light, af: r.accent_fill, mode: 'manual', pick: null }; } catch (e) { return toast(/404|PGRST/.test(String(e.status || e.message)) ? 'لم يُشغَّل ملف identity.sql بعد.' : errTxt(e)); } }
-  idDraw(); if (!d.open) d.showModal();
+  idDraw(); idDrop(); if (!d.open) d.showModal();
 }
 function idPrev() {
   const box = (bg, ink, ac, t) => `<div class="pvb" style="background:${bg};color:${ink}"><div class="pl">${ID.logo ? `<img alt="" src="${esc(ID.logo)}">` : `<span style="color:${ac};font-weight:900">${esc((ID.name || '؟').slice(0, 2))}</span>`}</div><b>${esc(ID.name || 'اسم الشركة')}</b><span class="pbtn" style="background:${ID.af}">دخول</span><span class="plk" style="color:${ac}">${t}</span></div>`;
@@ -480,13 +484,13 @@ function idDraw() {
   d.innerHTML = `<h3>هوية الشركة</h3><div class="idg"><div class="idf">`
     + `<div class="fl"><label for="i-n">الاسم الظاهر للعملاء</label><input id="i-n" type="text" maxlength="60" value="${esc(ID.name)}" autocomplete="off"></div>`
     + `<div class="fl"><label for="i-en">الاسم بالإنجليزية (إلزامي)</label><input id="i-en" type="text" dir="ltr" maxlength="60" value="${esc(ID.en || '')}" autocomplete="off"></div>`
-    + `<div><div class="lbl">الشعار (يُفضّل بخلفية شفافة)</div><div class="rw2"><span class="lgp" id="i-lp">${ID.logo ? `<img alt="" src="${esc(ID.logo)}">` : 'بلا شعار'}</span><label class="bo" for="i-lf">اختيار صورة</label><input id="i-lf" type="file" accept="image/*" hidden><button class="lk mu" type="button" data-a="idlx">إزالة</button></div></div>`
+    + `<div><div class="lbl">الشعار (يُفضّل بخلفية شفافة)</div><div class="rw2"><span class="lgp" id="i-lp">${ID.logo ? `<img alt="" src="${esc(ID.logo)}">` : 'بلا شعار'}</span><label class="bo" for="i-lf">اختيار صورة</label><input id="i-lf" type="file" accept="image/*" hidden><button class="lk mu" type="button" data-a="idlx">إزالة</button></div><div class="drp" id="i-dp" hidden><span class="note">القطّارة: اضغط على أي نقطة في الشعار لالتقاط لونها.</span><canvas id="i-lc"></canvas></div></div>`
     + `<div><div class="lbl">الألوان</div><div class="sg2" style="margin-bottom:10px"><label><input type="radio" name="icm" value="auto" hidden${ID.mode === 'auto' ? ' checked' : ''}>من الشعار تلقائيًا</label><label><input type="radio" name="icm" value="manual" hidden${ID.mode === 'manual' ? ' checked' : ''}>أختارها بنفسي</label></div><div class="cpk">${col('i-a', ID.a, 'الوضع الداكن')}${col('i-al', ID.al, 'الوضع الفاتح')}${col('i-af', ID.af, 'الأزرار')}</div></div>`
     + `<div><div class="lbl">ملف الهوية (PDF أو صور) لالتقاط الألوان منه</div><div class="rw2"><label class="bo" for="i-bf">ارفع الملف</label><input id="i-bf" type="file" accept="application/pdf,image/*" multiple hidden><span class="note" id="i-bs">اضغط على أي لون داخل الصفحة لتلتقطه. الملف لا يُحفظ.</span></div><div class="pgs" id="i-pg"></div><div class="pkb" id="i-pk" hidden></div></div>`
     + `<p class="err" id="i-er" hidden></p></div><div class="pvw"><div class="lbl">معاينة</div><div id="i-pv">${idPrev()}</div></div></div>`
     + `<div class="row"><button class="bt" data-a="idsave" type="button">${ID.owner === 'new' ? 'اعتمد الهوية' : 'حفظ الهوية'}</button><button class="lk mu" data-a="idclose" type="button">إلغاء</button></div>`;
 }
-const idRef = () => { const pv = $('#i-pv'); if (pv) pv.innerHTML = idPrev(); ['a', 'al', 'af'].forEach(k => { const e = $('#i-' + k); if (e) e.style.background = ID[k]; }); };
+const idRef = () => { idDrop(); const pv = $('#i-pv'); if (pv) pv.innerHTML = idPrev(); ['a', 'al', 'af'].forEach(k => { const e = $('#i-' + k); if (e) e.style.background = ID[k]; }); };
 async function idAuto() { if (ID.mode !== 'auto' || !ID.logo) return; const r = await idDerive(ID.logo); if (r) { Object.assign(ID, r); idRef(); } else { const e = $('#i-er'); if (e) { e.textContent = 'لم أجد لونًا مميزًا في الشعار، اختر الألوان بنفسك.'; e.hidden = false; } } }
 let pdfP = null;
 const pdfLoad = () => pdfP || (pdfP = new Promise((ok, no) => { if (window.pdfjsLib) return ok(window.pdfjsLib); const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'; sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; ok(window.pdfjsLib); }; sc.onerror = () => { pdfP = null; no(new Error('pdfjs')); }; document.head.appendChild(sc); }));
@@ -499,6 +503,13 @@ async function idFiles(files) {
     else if (/^image\//.test(f.type)) { const u = URL.createObjectURL(f), im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = u; }); const k = Math.min(1, 700 / (im.width || 700)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height); addCanvas(cv, true, u); } }
     st.textContent = host.children.length ? 'اضغط على أي لون داخل الصفحة لتلتقطه.' : 'لا توجد صفحات.'; }
   catch (e) { st.textContent = e && e.message === 'pdfjs' ? 'تعذر تحميل قارئ PDF، تأكد من الاتصال أو ارفع صورًا.' : 'تعذر قراءة الملف.'; }
+}
+/* القطّارة: لوحة الشعار قابلة للنقر لالتقاط لون أي نقطة منه */
+function idDrop() {
+  const box = $('#i-dp'), cv = $('#i-lc'); if (!box || !cv) return; if (!ID || !ID.logo) { box.hidden = true; return; }
+  const im = new Image(); im.onload = () => { const w = cv.width = Math.min(360, im.width || 1), h = cv.height = Math.max(1, Math.round(w * (im.height || 1) / (im.width || 1))), x = cv.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h); box.hidden = false;
+    cv.onclick = ev => { const r = cv.getBoundingClientRect(), px = Math.floor((ev.clientX - r.left) * cv.width / r.width), py = Math.floor((ev.clientY - r.top) * cv.height / r.height); try { const q = cv.getContext('2d').getImageData(px, py, 1, 1).data; if (q[3] < 40) return; ID.pick = toHex(q[0], q[1], q[2]); idPick(); } catch (e) { } }; };
+  im.src = ID.logo;
 }
 function idPick() { const k = $('#i-pk'); if (!k || !ID.pick) return; k.hidden = false; k.innerHTML = `<i style="background:${ID.pick}"></i><b dir="ltr">${ID.pick}</b><span>اجعله:</span><button type="button" data-a="idset" data-t="a">الداكن</button><button type="button" data-a="idset" data-t="al">الفاتح</button><button type="button" data-a="idset" data-t="af">الأزرار</button>`; }
 async function idSave(btn) {
