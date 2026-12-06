@@ -8,7 +8,7 @@
 <link rel="manifest" href="admin.webmanifest">
 <link rel="apple-touch-icon" href="bw-apple-touch.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بوصلة"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>بوصلة · إدارة الشركات · v1.2</title>
+<title>بوصلة · إدارة الشركات · v1.3</title>
 <link rel="icon" type="image/png" sizes="192x192" href="bw-icon-192.png">
 <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%23FBE9E1'/%3E%3Crect x='44' y='46' width='118' height='30' rx='15' fill='%234A1D3F'/%3E%3Crect x='70' y='124' width='92' height='30' rx='15' fill='%234A1D3F'/%3E%3Crect x='98' y='85' width='64' height='30' rx='15' fill='%23E2663F'/%3E%3Cpath d='M139 87Q142.2 96.8 152 100Q142.2 103.2 139 113Q135.8 103.2 126 100Q135.8 96.8 139 87Z' fill='%23FBE9E1'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
@@ -253,7 +253,7 @@ async function fresh() { if (!S) throw new Error('no_session'); if (Date.now() >
 async function rpc(n, body) { return raw('/rest/v1/rpc/' + n, { method: 'POST', body: JSON.stringify(body || {}) }, await fresh()); }
 function out() { S = null; lsDel('bw.admin'); LIST = []; SEL = null; $('#out').hidden = true; $('#nav').hidden = true; dr.hidden = true; dr.classList.remove('on'); viewLogin(); }
 $('#out').onclick = async () => { if (await ask('تسجيل الخروج', 'هل تريد تسجيل الخروج من لوحة الإدارة؟', 'خروج')) out(); };
-const errTxt = e => { const m = String((e && (e.message || e.details)) || ''); return /مستخدم لحساب آخر|صيغة البريد/.test(m) ? m : /bad_logo/.test(m) ? 'الشعار غير صالح أو كبير الحجم.' : /bad_color/.test(m) ? 'لون غير صالح.' : /bad_name/.test(m) ? 'الاسم من حرفين إلى ٦٠ حرفًا.' : /no_help/.test(m) ? 'الفيديو غير موجود.' : /bw_help_url|check constraint/i.test(m) ? 'تحقق من الرابط (https) والعنوان.' : /email_has_company/.test(m) ? 'هذا البريد يملك شركة بالفعل (قد تكون في الأرشيف). استخدم بريدًا آخر للشركة الجديدة.' : /user_not_found/.test(m) ? 'تعذر ربط الحساب بهذا البريد، أعد المحاولة.' : /osoul_protected/.test(m) ? 'شركة أصول القطع محميّة ولا تُؤرشف.' : /forbidden/.test(m) ? 'هذه الصلاحية للمالك الأعلى فقط.' : /duplicate|23505|unique/i.test(m) ? 'الرمز أو الحساب مستخدم لشركة أخرى.' : /slug/.test(m) ? 'الرمز: أحرف إنجليزية صغيرة وأرقام وشرطة فقط (حرفان على الأقل).' : (e && e.status === 404) ? 'لم يُشغَّل ملف SQL المطلوب بعد (company.sql أو archive.sql).' : /Failed to fetch|NetworkError/i.test(m) ? 'تعذر الاتصال بالإنترنت.' : 'تعذر تنفيذ العملية.'; };
+const errTxt = e => { const m = String((e && (e.message || e.details)) || ''); return /bad_name_en/.test(m) ? 'اسم الشركة بالإنجليزية غير صالح.' : /مستخدم لحساب آخر|صيغة البريد/.test(m) ? m : /bad_logo/.test(m) ? 'الشعار غير صالح أو كبير الحجم.' : /bad_color/.test(m) ? 'لون غير صالح.' : /bad_name/.test(m) ? 'الاسم من حرفين إلى ٦٠ حرفًا.' : /no_help/.test(m) ? 'الفيديو غير موجود.' : /bw_help_url|check constraint/i.test(m) ? 'تحقق من الرابط (https) والعنوان.' : /email_has_company/.test(m) ? 'هذا البريد يملك شركة بالفعل (قد تكون في الأرشيف). استخدم بريدًا آخر للشركة الجديدة.' : /user_not_found/.test(m) ? 'تعذر ربط الحساب بهذا البريد، أعد المحاولة.' : /osoul_protected/.test(m) ? 'شركة أصول القطع محميّة ولا تُؤرشف.' : /forbidden/.test(m) ? 'هذه الصلاحية للمالك الأعلى فقط.' : /duplicate|23505|unique/i.test(m) ? 'الرمز أو الحساب مستخدم لشركة أخرى.' : /slug/.test(m) ? 'الرمز: أحرف إنجليزية صغيرة وأرقام وشرطة فقط (حرفان على الأقل).' : (e && e.status === 404) ? 'لم يُشغَّل ملف SQL المطلوب بعد (company.sql أو archive.sql).' : /Failed to fetch|NetworkError/i.test(m) ? 'تعذر الاتصال بالإنترنت.' : 'تعذر تنفيذ العملية.'; };
 /* الدخول */
 function viewLogin() {
   dr.hidden = true; $('#nav').hidden = true;
@@ -331,8 +331,8 @@ const seg = cur => `<div class="sg"><div class="pill"></div>${Object.entries(PLA
 const planTxt = k => { const p = PLANS[k]; if (!p) return 'باقة قديمة: لا حدّ للموظفين ولا للماركات.'; return 'الموظفون: ' + (p.staff ? N(p.staff) : 'غير محدود') + ' · الماركات: حتى ' + N(p.brands) + ' · ' + FEATS.filter(([x]) => p.f[x]).map(x => x[1]).join('، '); };
 /* حفظ ما كُتب في نموذج «شركة جديدة» عند فتح الهوية ثم استرجاعه */
 let NEWF = null;
-function newSnap() { if (!$('#e-name')) return; const v = id => (($(id) || {}).value || ''), r = n => { const e = document.querySelector('input[name=' + n + ']:checked'); return e ? e.value : null; }; NEWF = { name: v('#e-name'), email: v('#e-email'), pw: v('#e-pw'), slug: v('#e-slug'), plan: r('sg'), dur: r('dur'), brands: BRANDS.filter(([k]) => ($(`[data-b="${k}"]`) || {}).checked).map(x => x[0]) }; }
-function newRestore() { if (!NEWF) return; const set = (id, val) => { const e = $(id); if (e && val !== undefined) e.value = val; }; set('#e-name', NEWF.name); set('#e-email', NEWF.email); set('#e-pw', NEWF.pw); set('#e-slug', NEWF.slug);
+function newSnap() { if (!$('#e-name')) return; const v = id => (($(id) || {}).value || ''), r = n => { const e = document.querySelector('input[name=' + n + ']:checked'); return e ? e.value : null; }; NEWF = { name: v('#e-name'), en: v('#e-name-en'), email: v('#e-email'), pw: v('#e-pw'), slug: v('#e-slug'), plan: r('sg'), dur: r('dur'), brands: BRANDS.filter(([k]) => ($(`[data-b="${k}"]`) || {}).checked).map(x => x[0]) }; }
+function newRestore() { if (!NEWF) return; const set = (id, val) => { const e = $(id); if (e && val !== undefined) e.value = val; }; set('#e-name', NEWF.name); set('#e-name-en', NEWF.en); set('#e-email', NEWF.email); set('#e-pw', NEWF.pw); set('#e-slug', NEWF.slug);
   const sl = $('#e-slug'); if (sl) sl.dispatchEvent(new Event('input', { bubbles: true }));
   ['sg', 'dur'].forEach(n => { const val = NEWF[n === 'sg' ? 'plan' : 'dur']; const e = val && document.querySelector('input[name=' + n + '][value="' + val + '"]'); if (e) { e.checked = true; e.dispatchEvent(new Event('change', { bubbles: true })); } });
   BRANDS.forEach(([k]) => { const cb = $(`[data-b="${k}"]`); if (cb) cb.checked = NEWF.brands.includes(k); });
@@ -375,7 +375,7 @@ function drNew() {
   const fl = (id, l, ph, x = '') => `<div class="fl"><label for="${id}">${l}</label><input id="${id}" type="text" placeholder="${ph}" autocomplete="off" ${x}></div>`;
   return `<div class="dh"><h2 class="lz">شركة جديدة</h2><button class="lk mu" data-a="close" type="button">إلغاء</button></div>`
     + `<p class="note" style="margin:0">يُنشأ حساب مدير الشركة من هنا بكلمة مرور مؤقتة، ويُطلب منه تغييرها عند أول دخول.</p>`
-    + fl('e-name', 'اسم الشركة', 'مثال: شركة النجم للقطع') + fl('e-email', 'بريد المدير', 'manager@company.com', 'dir="ltr" inputmode="email"')
+    + fl('e-name', 'اسم الشركة', 'مثال: شركة النجم للقطع') + fl('e-name-en', 'اسم الشركة بالإنجليزية (إلزامي)', 'Example: Al Najm Parts Co.', 'dir="ltr" maxlength="60"') + fl('e-email', 'بريد المدير', 'manager@company.com', 'dir="ltr" inputmode="email"')
     + `<div class="fl"><label for="e-pw">كلمة المرور المؤقتة</label><div class="rw2"><input id="e-pw" type="text" dir="ltr" value="${esc(genPw())}" autocomplete="off" spellcheck="false" style="flex:1"><button class="lk" type="button" data-a="genpw">توليد</button></div></div>`
     + `<div class="fl"><label for="e-slug">الرمز (يظهر في رابط الشركة)</label><input id="e-slug" type="text" dir="ltr" maxlength="31" placeholder="alnajm" autocomplete="off"><div class="pv" dir="ltr"><span id="pv">${esc(APP_URL)}?c=<b>…</b></span></div></div>`
     + `<div><div class="lbl">الباقة</div>${seg('basic')}<p class="note" id="pl-n"></p></div>`
@@ -467,8 +467,8 @@ function idLogoFit(file) {
 const idDefault = () => ({ name: '', logo: '', a: '#E2663F', al: '#C94F2B', af: '#C94F2B', mode: 'manual', pick: null });
 async function idOpen(owner) {
   const d = $('#idlg'); if (owner === 'new') newSnap();
-  if (owner === 'new') { ID = Object.assign(idDefault(), IDD || {}, { owner: 'new' }); if (!ID.name) ID.name = (($('#e-name') || {}).value || '').trim(); }
-  else { try { const r = await rpc('super_company_identity_get', { p_owner: owner }); ID = { owner, name: r.public_name || '', logo: r.logo || '', a: r.accent, al: r.accent_light, af: r.accent_fill, mode: 'manual', pick: null }; } catch (e) { return toast(/404|PGRST/.test(String(e.status || e.message)) ? 'لم يُشغَّل ملف identity.sql بعد.' : errTxt(e)); } }
+  if (owner === 'new') { ID = Object.assign(idDefault(), IDD || {}, { owner: 'new' }); if (!ID.name) ID.name = (($('#e-name') || {}).value || '').trim(); ID.en = (($('#e-name-en') || {}).value || '').trim(); }
+  else { try { const r = await rpc('super_company_identity_get', { p_owner: owner }); ID = { owner, en: r.public_name_en || '', name: r.public_name || '', logo: r.logo || '', a: r.accent, al: r.accent_light, af: r.accent_fill, mode: 'manual', pick: null }; } catch (e) { return toast(/404|PGRST/.test(String(e.status || e.message)) ? 'لم يُشغَّل ملف identity.sql بعد.' : errTxt(e)); } }
   idDraw(); if (!d.open) d.showModal();
 }
 function idPrev() {
@@ -479,6 +479,7 @@ function idDraw() {
   const d = $('#idlg'), col = (id, v, t) => `<div class="cl">${t}<button type="button" class="cw" id="${id}" data-a="cpick" data-t="${id.slice(2)}" style="background:${esc(v)}" aria-label="${t}"></button></div>`;
   d.innerHTML = `<h3>هوية الشركة</h3><div class="idg"><div class="idf">`
     + `<div class="fl"><label for="i-n">الاسم الظاهر للعملاء</label><input id="i-n" type="text" maxlength="60" value="${esc(ID.name)}" autocomplete="off"></div>`
+    + `<div class="fl"><label for="i-en">الاسم بالإنجليزية (إلزامي)</label><input id="i-en" type="text" dir="ltr" maxlength="60" value="${esc(ID.en || '')}" autocomplete="off"></div>`
     + `<div><div class="lbl">الشعار (يُفضّل بخلفية شفافة)</div><div class="rw2"><span class="lgp" id="i-lp">${ID.logo ? `<img alt="" src="${esc(ID.logo)}">` : 'بلا شعار'}</span><label class="bo" for="i-lf">اختيار صورة</label><input id="i-lf" type="file" accept="image/*" hidden><button class="lk mu" type="button" data-a="idlx">إزالة</button></div></div>`
     + `<div><div class="lbl">الألوان</div><div class="sg2" style="margin-bottom:10px"><label><input type="radio" name="icm" value="auto" hidden${ID.mode === 'auto' ? ' checked' : ''}>من الشعار تلقائيًا</label><label><input type="radio" name="icm" value="manual" hidden${ID.mode === 'manual' ? ' checked' : ''}>أختارها بنفسي</label></div><div class="cpk">${col('i-a', ID.a, 'الوضع الداكن')}${col('i-al', ID.al, 'الوضع الفاتح')}${col('i-af', ID.af, 'الأزرار')}</div></div>`
     + `<div><div class="lbl">ملف الهوية (PDF أو صور) لالتقاط الألوان منه</div><div class="rw2"><label class="bo" for="i-bf">ارفع الملف</label><input id="i-bf" type="file" accept="application/pdf,image/*" multiple hidden><span class="note" id="i-bs">اضغط على أي لون داخل الصفحة لتلتقطه. الملف لا يُحفظ.</span></div><div class="pgs" id="i-pg"></div><div class="pkb" id="i-pk" hidden></div></div>`
@@ -501,13 +502,14 @@ async function idFiles(files) {
 }
 function idPick() { const k = $('#i-pk'); if (!k || !ID.pick) return; k.hidden = false; k.innerHTML = `<i style="background:${ID.pick}"></i><b dir="ltr">${ID.pick}</b><span>اجعله:</span><button type="button" data-a="idset" data-t="a">الداكن</button><button type="button" data-a="idset" data-t="al">الفاتح</button><button type="button" data-a="idset" data-t="af">الأزرار</button>`; }
 async function idSave(btn) {
-  const er = $('#i-er'), bad = m => { er.textContent = m; er.hidden = false; }, name = ($('#i-n').value || '').trim(); ID.name = name;
+  const er = $('#i-er'), bad = m => { er.textContent = m; er.hidden = false; }, name = ($('#i-n').value || '').trim(); ID.name = name; const en = (($('#i-en') || {}).value || '').trim(); ID.en = en;
   if (name.length < 2 || name.length > 60) return bad('اكتب اسمًا من حرفين إلى ٦٠ حرفًا.');
-  if (ID.owner === 'new') { IDD = { name, logo: ID.logo, a: ID.a, al: ID.al, af: ID.af, mode: ID.mode }; $('#idlg').close(); toast('اعتُمدت الهوية وتُطبَّق عند إنشاء الشركة'); if (SEL === 'new') drawer(); return; }
+  if (ID.owner !== 'new' && (!/[A-Za-z]/.test(en) || en.length < 2)) return bad('اكتب اسم الشركة بالإنجليزية (إلزامي).');
+  if (ID.owner === 'new') { if (en && $('#e-name-en') && !$('#e-name-en').value) $('#e-name-en').value = en; IDD = { name, logo: ID.logo, a: ID.a, al: ID.al, af: ID.af, mode: ID.mode }; $('#idlg').close(); toast('اعتُمدت الهوية وتُطبَّق عند إنشاء الشركة'); if (SEL === 'new') drawer(); return; }
   const c = LIST.find(x => x.owner_id === ID.owner);
   if (c && isOsoul(c) && !await ask('تعديل هوية أصول', 'هذه شركتك الرئيسية، وتغيير هويتها يظهر لموظفيها وعملائها فورًا. متابعة؟', 'حفظ')) return;
   btn.disabled = true;
-  try { await rpc('super_company_identity', { p_owner: ID.owner, p_public_name: name, p_logo: ID.logo || null, p_accent: ID.a, p_accent_light: ID.al, p_accent_fill: ID.af }); $('#idlg').close(); toast('حُفظت هوية الشركة'); await load(); }
+  try { await rpc('super_company_en', { p_owner: ID.owner, p_en: en }); await rpc('super_company_identity', { p_owner: ID.owner, p_public_name: name, p_logo: ID.logo || null, p_accent: ID.a, p_accent_light: ID.al, p_accent_fill: ID.af }); $('#idlg').close(); toast('حُفظت هوية الشركة'); await load(); }
   catch (e) { bad(errTxt(e)); btn.disabled = false; }
 }
 { const d = $('#idlg');
@@ -676,7 +678,8 @@ async function saveEdit(btn) {
   catch (e) { fail(errTxt(e)); btn.disabled = false; }
 }
 async function createCo(btn) {
-  const v = id => (($(id) || {}).value || '').trim(), g = gather(), email = v('#e-email'), slug = v('#e-slug').toLowerCase(), name = v('#e-name');
+  const v = id => (($(id) || {}).value || '').trim(), g = gather(), email = v('#e-email'), slug = v('#e-slug').toLowerCase(), name = v('#e-name'), nameEn = v('#e-name-en');
+  if (!/[A-Za-z]/.test(nameEn) || nameEn.length < 2 || nameEn.length > 60) return fail('اكتب اسم الشركة بالإنجليزية (إلزامي)، حرفان على الأقل بأحرف لاتينية.');
   if (!name || name.length < 2 || !email || !slug) return fail('أكمل اسم الشركة وبريد المدير والرمز.');
   if (!/^[a-z0-9][a-z0-9-]{1,30}$/.test(slug)) return fail('الرمز: أحرف إنجليزية صغيرة وأرقام وشرطة فقط.');
   if (!g.brands.length) return fail('فعّل ماركة واحدة على الأقل.');
@@ -686,7 +689,7 @@ async function createCo(btn) {
   const pw = v('#e-pw'); if (pw.length < 8) return fail('كلمة المرور المؤقتة 8 أحرف على الأقل.');
   btn.disabled = true;
   try { let made = false; try { const u = await raw('/functions/v1/admin-users', { method: 'POST', body: JSON.stringify({ action: 'create_owner', email, name, password: pw }) }, await fresh()); made = !!(u && u.id); } catch (e) { if (/404|not found/i.test(String(e.status || e.message))) { fail('دالة admin-users لم تُحدَّث في Supabase بعد.'); btn.disabled = false; return; } throw e; }
-    const oid = await rpc('super_make_client', { p_email: email, p_slug: slug, p_name: name, p_public_name: (IDD && IDD.name) || name, p_brands: g.brands, p_features: features, p_status: dur === 'trial' ? 'trial' : 'active', p_expires: exp, p_plan: plan }); if (IDD && oid) { try { await rpc('super_company_identity', { p_owner: oid, p_public_name: IDD.name, p_logo: IDD.logo || null, p_accent: IDD.a, p_accent_light: IDD.al, p_accent_fill: IDD.af }); } catch (e) { toast('أُنشئت الشركة لكن تعذر حفظ الهوية، أعد المحاولة من تعديلها.'); } } IDD = null; NEWF = null; toast('أُنشئت الشركة'); SEL = null; await load(); let sent = false; if (oid && made) { try { await raw('/functions/v1/bw-owner', { method: 'POST', body: JSON.stringify({ action: 'invite', id: oid }) }, await fresh()); sent = true; } catch (e) { toast(mailErr(e)); } } wOpen({ u: link(slug), em: email, pw: (made && !sent) ? pw : '', owner: oid, existed: !made, sent }); const c = LIST.find(x => x.slug === slug); if (c) { SEL = c.owner_id; redrawGrid(); } }
+    const oid = await rpc('super_make_client', { p_email: email, p_slug: slug, p_name: name, p_public_name: (IDD && IDD.name) || name, p_brands: g.brands, p_features: features, p_status: dur === 'trial' ? 'trial' : 'active', p_expires: exp, p_plan: plan }); if (oid) { try { await rpc('super_company_en', { p_owner: oid, p_en: nameEn }); } catch (e) { toast('أُنشئت الشركة لكن تعذر حفظ الاسم الإنجليزي، عدّله من هوية الشركة.'); } } if (IDD && oid) { try { await rpc('super_company_identity', { p_owner: oid, p_public_name: IDD.name, p_logo: IDD.logo || null, p_accent: IDD.a, p_accent_light: IDD.al, p_accent_fill: IDD.af }); } catch (e) { toast('أُنشئت الشركة لكن تعذر حفظ الهوية، أعد المحاولة من تعديلها.'); } } IDD = null; NEWF = null; toast('أُنشئت الشركة'); SEL = null; await load(); let sent = false; if (oid && made) { try { await raw('/functions/v1/bw-owner', { method: 'POST', body: JSON.stringify({ action: 'invite', id: oid }) }, await fresh()); sent = true; } catch (e) { toast(mailErr(e)); } } wOpen({ u: link(slug), em: email, pw: (made && !sent) ? pw : '', owner: oid, existed: !made, sent }); const c = LIST.find(x => x.slug === slug); if (c) { SEL = c.owner_id; redrawGrid(); } }
   catch (e) { fail(errTxt(e)); btn.disabled = false; }
 }
 
